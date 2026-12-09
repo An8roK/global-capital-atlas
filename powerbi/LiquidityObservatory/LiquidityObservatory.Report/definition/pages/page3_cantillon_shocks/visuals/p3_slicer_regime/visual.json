@@ -63,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Macro / Liquidity Regime (Default: COVID-19 Liquidity Shock 2020\u20132021)'"
+                  "Value": "'Macro / Liquidity Regime (Default: COVID-19 Liquidity Shock 2020–2021)'"
                 }
               }
             },

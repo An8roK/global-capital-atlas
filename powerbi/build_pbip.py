@@ -129,30 +129,27 @@ def _format_tmdl_column(col: dict[str, Any], table_name: str) -> str:
     return "\n".join(lines)
 
 
+GOLD_GITHUB_RAW_BASE_URL = (
+    "https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold"
+)
+
+
 def _format_m_table_partition(
     table_name: str,
     csv_filename: str,
     m_type_pairs: list[tuple[str, str]],
 ) -> str:
     type_list = ", ".join(f'{{"{c}", {t}}}' for c, t in m_type_pairs)
-    # Inline self-contained M steps referencing only the scalar DataSourceBaseUrl parameter.
-    # Avoids shared-function evaluation cycles and prevents variable shadowing of global/library names.
+    # Call Web.Contents directly with a static literal base URL and literal RelativePath so
+    # Power BI Service recognizes a static anonymous web source (unlocks credentials + scheduled refresh).
     return "\n".join(
         [
             f"\tpartition {table_name} = m",
             "\t\tmode: import",
             "\t\tsource =",
             "\t\t\tlet",
-            "\t\t\t\tRawBaseUrl = Text.Trim(DataSourceBaseUrl),",
-            '\t\t\t\tCleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\\"}),',
-            '\t\t\t\tIsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),',
-            "\t\t\t\tRawBinary =",
-            "\t\t\t\t\tif IsHttpUrl then",
-            f'\t\t\t\t\t\tWeb.Contents(CleanBaseUrl, [RelativePath = "{csv_filename}"])',
-            "\t\t\t\t\telse",
-            f'\t\t\t\t\t\tFile.Contents(CleanBaseUrl & "\\" & "{csv_filename}"),',
-            '\t\t\t\tParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
-            "\t\t\t\tPromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),",
+            f'\t\t\t\tSource = Csv.Document(Web.Contents("{GOLD_GITHUB_RAW_BASE_URL}", [RelativePath = "{csv_filename}"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),',
+            "\t\t\t\tPromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
             f"\t\t\t\tTypedTable = Table.TransformColumnTypes(PromotedHeaders, {{{type_list}}})",
             "\t\t\tin",
             "\t\t\t\tTypedTable",
@@ -239,14 +236,12 @@ def build_semantic_model_tmdl() -> None:
         ),
     )
 
-    # Cloud-ready Power Query scalar parameter defaulting to an absolute Windows path
-    # (File.Contents requires an absolute path on Windows) with documented raw GitHub HTTPS toggle.
-    local_gold_path = r"C:\Projects\global-capital-atlas\data\gold"
+    # Static cloud-ready reference parameter (Gold partitions call Web.Contents directly with the
+    # static literal base URL + RelativePath so Power BI Service enables zero-gateway scheduled refresh).
     expressions_tmdl = "\n".join(
         [
-            "/// Base folder path (local development, must be an absolute path for File.Contents) or raw GitHub HTTPS URL (zero-gateway Entra ID refresh).",
-            '/// Cloud toggle example: "https://raw.githubusercontent.com/<user>/<repo>/main/data/gold"',
-            f'expression DataSourceBaseUrl = "{local_gold_path}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
+            "/// Canonical GitHub raw base URL for zero-gateway Power BI Service (Entra ID) scheduled refresh.",
+            f'expression DataSourceBaseUrl = "{GOLD_GITHUB_RAW_BASE_URL}" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
             f"\tlineageTag: {_det_uuid('expr:DataSourceBaseUrl')}",
             "",
             "\tannotation PBI_ResultType = Text",

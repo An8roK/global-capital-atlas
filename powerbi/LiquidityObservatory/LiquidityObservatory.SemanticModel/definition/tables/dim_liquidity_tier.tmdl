@@ -5,8 +5,8 @@ table dim_liquidity_tier
 		dataType: string
 		lineageTag: 6b6d54ba-dc3c-5a31-9303-75bdbedd51d8
 		summarizeBy: none
-		sortByColumn: sort_order
 		sourceColumn: tier_code
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
@@ -14,8 +14,8 @@ table dim_liquidity_tier
 		dataType: string
 		lineageTag: 00460d6a-e078-58d2-af74-c94dffb9b889
 		summarizeBy: none
-		sortByColumn: sort_order
 		sourceColumn: tier_name
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
@@ -39,19 +39,12 @@ table dim_liquidity_tier
 	partition dim_liquidity_tier = m
 		mode: import
 		source =
-			let
-				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
-				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
-				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
-				RawBinary =
-					if IsHttpUrl then
-						Web.Contents(CleanBaseUrl, [RelativePath = "dim_liquidity_tier.csv"])
-					else
-						File.Contents(CleanBaseUrl & "\" & "dim_liquidity_tier.csv"),
-				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
-				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"tier_code", type text}, {"tier_name", type text}, {"sort_order", Int64.Type}, {"description", type text}})
-			in
-				TypedTable
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", [RelativePath = "dim_liquidity_tier.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"tier_code", type text}, {"tier_name", type text}, {"sort_order", Int64.Type}, {"description", type text}})
+				in
+					TypedTable
 
 	annotation PBI_ResultType = Table
+

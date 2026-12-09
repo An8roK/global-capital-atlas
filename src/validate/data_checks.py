@@ -333,15 +333,24 @@ def test_pbip_required_files_and_valid_json() -> None:
             parsed = json.loads(path.read_text(encoding="utf-8"))
             assert isinstance(parsed, dict), f"Invalid JSON object in {path}"
 
-    # Verify cloud-ready DataSourceBaseUrl parameter & GitHub raw URL toggle exist in expressions.tmdl.
+    # Verify cloud-ready static GitHub raw URL in expressions.tmdl (no File.Contents or custom loader function).
     expr_text = (MODEL_ROOT / "definition" / "expressions.tmdl").read_text(encoding="utf-8")
     assert "expression DataSourceBaseUrl =" in expr_text
-    assert "raw.githubusercontent.com" in expr_text
-    assert 'C:\\Projects\\global-capital-atlas\\data\\gold' in expr_text
+    assert "https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold" in expr_text
+    assert "File.Contents" not in expr_text
+    assert "fnLoadGoldCsv" not in expr_text
+    assert "=>" not in expr_text
 
-    # Verify Gold table partitions support both Web.Contents (cloud) and File.Contents (local).
-    dim_date_tmdl = (MODEL_ROOT / "definition" / "tables" / "dim_date.tmdl").read_text(encoding="utf-8")
-    assert "Web.Contents" in dim_date_tmdl and "File.Contents" in dim_date_tmdl
+    # Verify all 7 Gold table partitions call static Web.Contents directly with literal base URL + RelativePath.
+    for table in STAR_SCHEMA_TABLES:
+        tmdl_text = (MODEL_ROOT / "definition" / "tables" / f"{table}.tmdl").read_text(encoding="utf-8")
+        expected_call = (
+            'Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", '
+            f'[RelativePath = "{table}.csv"])'
+        )
+        assert expected_call in tmdl_text, f"{table}.tmdl must call static Web.Contents with literal RelativePath"
+        assert "File.Contents" not in tmdl_text, f"{table}.tmdl must not contain File.Contents"
+        assert "fnLoadGoldCsv" not in tmdl_text, f"{table}.tmdl must not invoke custom loader function fnLoadGoldCsv"
 
 
 def test_observatory_theme_institutional_palette() -> None:
@@ -539,7 +548,7 @@ def test_pbir_strict_official_json_schema_validation() -> None:
             continue
         if path.suffix.lower() not in {".json", ".pbip", ".pbir", ".pbism"} and path.name != ".platform":
             continue
-        if "BaseThemes" in path.parts:
+        if "BaseThemes" in path.parts or ".pbi" in path.parts or path.name == "diagramLayout.json":
             continue
 
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -598,7 +607,7 @@ def test_tmdl_m_expressions_acyclic_and_no_shadowing() -> None:
     expr_path = def_dir / "expressions.tmdl"
     tables_dir = def_dir / "tables"
 
-    # 1. Verify DataSourceBaseUrl default is an absolute Windows path and pure scalar parameter.
+    # 1. Verify DataSourceBaseUrl is a pure static HTTPS GitHub raw scalar parameter (no File.Contents or loader fn).
     expr_text = expr_path.read_text(encoding="utf-8")
     m_param = re.search(
         r'^expression\s+DataSourceBaseUrl\s*=\s*"([^"]+)"\s+meta\s+\[([^\]]+)\]',
@@ -606,11 +615,14 @@ def test_tmdl_m_expressions_acyclic_and_no_shadowing() -> None:
         re.MULTILINE,
     )
     assert m_param, "DataSourceBaseUrl must be a scalar text parameter with meta [IsParameterQuery=true, ...]"
-    default_path, meta_body = m_param.group(1), m_param.group(2)
-    assert re.match(r"^[A-Za-z]:\\", default_path), (
-        f"DataSourceBaseUrl default must be an absolute Windows path for File.Contents, got: {default_path}"
+    default_url, meta_body = m_param.group(1), m_param.group(2)
+    assert default_url.startswith("https://raw.githubusercontent.com/"), (
+        f"DataSourceBaseUrl must be a static GitHub raw HTTPS URL for zero-gateway refresh, got: {default_url}"
     )
     assert "IsParameterQuery=true" in meta_body
+    assert "File.Contents" not in expr_text
+    assert "fnLoadGoldCsv" not in expr_text
+    assert "=>" not in expr_text
 
     # 2. Collect every global M query/expression body across expressions.tmdl and tables/*.tmdl.
     global_queries: dict[str, str] = {}

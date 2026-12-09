@@ -39,7 +39,7 @@ This guide explains how to open the **Power BI Project (PBIP)** locally, publish
    - Under **Data source credentials**, select **Anonymous** authentication (for public repos) or an **HTTP Basic / PAT** credential if private, with privacy level **Public**.
    - Under **Refresh**, enable **Scheduled refresh** (e.g., Monthly on the 6th, one day after the GitHub Actions run).
 
-> **Zero-Gateway Tip for Power BI Service:** Power BI Service's static analyzer inspects Power Query M expressions for any reference to `File.Contents`. Because the Gold table partitions include a local `File.Contents` fallback branch for Desktop development alongside `Web.Contents(CleanBaseUrl, [RelativePath = "..."])`, Power BI Service may show a gateway warning during scheduled refresh. To run **100% gateway-free** in the cloud, replace the `if IsHttpUrl ... else File.Contents(...)` branch in each Gold table partition with the direct `Web.Contents(CleanBaseUrl, [RelativePath = "<table_name>.csv"])` call before publishing. Because `[RelativePath = ...]` keeps the host URL static, Power BI Service refreshes directly over HTTPS with **no On-Premises Data Gateway required**.
+> **Zero-Gateway Cloud Refresh (Enabled by Default):** All 7 Gold table partitions call `Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", [RelativePath = "<table_name>.csv"])` directly using a static literal base URL and literal `RelativePath`, with zero `File.Contents` branches or custom loader functions. Because Power BI Service's static analyzer sees a single static anonymous web host, **Data source credentials** and **Scheduled refresh** unlock immediately with **no On-Premises Data Gateway required**.
 
 ---
 

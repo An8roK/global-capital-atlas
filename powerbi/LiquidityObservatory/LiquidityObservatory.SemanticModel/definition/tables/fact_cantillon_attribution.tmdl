@@ -110,19 +110,12 @@ table fact_cantillon_attribution
 	partition fact_cantillon_attribution = m
 		mode: import
 		source =
-			let
-				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
-				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
-				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
-				RawBinary =
-					if IsHttpUrl then
-						Web.Contents(CleanBaseUrl, [RelativePath = "fact_cantillon_attribution.csv"])
-					else
-						File.Contents(CleanBaseUrl & "\" & "fact_cantillon_attribution.csv"),
-				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
-				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"regime_name", type text}, {"regime_type", type text}, {"start_date_key", Int64.Type}, {"end_date_key", Int64.Type}, {"region_code", type text}, {"macro_sector", type text}, {"start_share_pct", type number}, {"end_share_pct", type number}, {"delta_share_bps", type number}, {"sector_cap_growth_pct", type number}, {"regional_m2_growth_pct", type number}, {"excess_over_m2_pct", type number}, {"rolling_liquidity_beta", type number}})
-			in
-				TypedTable
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", [RelativePath = "fact_cantillon_attribution.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"regime_name", type text}, {"regime_type", type text}, {"start_date_key", Int64.Type}, {"end_date_key", Int64.Type}, {"region_code", type text}, {"macro_sector", type text}, {"start_share_pct", type number}, {"end_share_pct", type number}, {"delta_share_bps", type number}, {"sector_cap_growth_pct", type number}, {"regional_m2_growth_pct", type number}, {"excess_over_m2_pct", type number}, {"rolling_liquidity_beta", type number}})
+				in
+					TypedTable
 
 	annotation PBI_ResultType = Table
+

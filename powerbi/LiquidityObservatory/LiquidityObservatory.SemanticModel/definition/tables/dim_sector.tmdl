@@ -29,8 +29,8 @@ table dim_sector
 		dataType: string
 		lineageTag: 955c6442-8dd7-5c86-ae82-d8855367acad
 		summarizeBy: none
-		sortByColumn: macro_sector_sort
 		sourceColumn: macro_sector
+		sortByColumn: macro_sector_sort
 
 		annotation SummarizationSetBy = Automatic
 
@@ -63,19 +63,12 @@ table dim_sector
 	partition dim_sector = m
 		mode: import
 		source =
-			let
-				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
-				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
-				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
-				RawBinary =
-					if IsHttpUrl then
-						Web.Contents(CleanBaseUrl, [RelativePath = "dim_sector.csv"])
-					else
-						File.Contents(CleanBaseUrl & "\" & "dim_sector.csv"),
-				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
-				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"sector_id", type text}, {"raw_industry_code", type text}, {"raw_industry_name", type text}, {"macro_sector", type text}, {"is_buffett_anchor", type logical}, {"emergence_era", type text}, {"macro_sector_sort", Int64.Type}})
-			in
-				TypedTable
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", [RelativePath = "dim_sector.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"sector_id", type text}, {"raw_industry_code", type text}, {"raw_industry_name", type text}, {"macro_sector", type text}, {"is_buffett_anchor", type logical}, {"emergence_era", type text}, {"macro_sector_sort", Int64.Type}})
+				in
+					TypedTable
 
 	annotation PBI_ResultType = Table
+

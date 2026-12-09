@@ -25,3 +25,6 @@ build/
 data/raw/
 data/observatory.duckdb
 data/observatory.duckdb.wal
+
+# Power BI Desktop user-local cache folders
+.pbi/

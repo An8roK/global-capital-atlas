@@ -63,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year Range (1975\u20132025)'"
+                  "Value": "'Year Range (1975–2025)'"
                 }
               }
             },

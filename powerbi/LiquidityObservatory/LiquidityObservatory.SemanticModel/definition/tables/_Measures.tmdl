@@ -556,56 +556,48 @@ table _Measures
 		lineageTag: 30c38123-354b-583d-94df-0bf8b423adce
 
 	/// Macro sector Share of Pie % at the start of the selected regime.
-	measure 'Cantillon Start Share %' =
-			AVERAGE ( fact_cantillon_attribution[start_share_pct] ) / 100.0
+	measure 'Cantillon Start Share %' = AVERAGE ( fact_cantillon_attribution[start_share_pct] ) / 100.0
 		formatString: 0.0%
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: dd61b728-f018-5426-abf3-95594ef440e8
 
 	/// Macro sector Share of Pie % at the end of the selected regime.
-	measure 'Cantillon End Share %' =
-			AVERAGE ( fact_cantillon_attribution[end_share_pct] ) / 100.0
+	measure 'Cantillon End Share %' = AVERAGE ( fact_cantillon_attribution[end_share_pct] ) / 100.0
 		formatString: 0.0%
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 2f3253db-baa2-5311-b90b-cfd94a2e7789
 
 	/// Pre-aggregated regime Share of Pie delta in basis points.
-	measure 'Cantillon Share Delta (bps)' =
-			SUM ( fact_cantillon_attribution[delta_share_bps] )
+	measure 'Cantillon Share Delta (bps)' = SUM ( fact_cantillon_attribution[delta_share_bps] )
 		formatString: +#,##0" bps";-#,##0" bps";0" bps"
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 14cc986f-c91e-5b4c-89de-1c4b02455b83
 
 	/// Conditional hex color: emerald (#059669) for positive share gains, coral (#DC2626) for share losses.
-	measure 'Cantillon Bar Color' =
-			IF ( [Cantillon Share Delta (bps)] >= 0, "#059669", "#DC2626" )
+	measure 'Cantillon Bar Color' = IF ( [Cantillon Share Delta (bps)] >= 0, "#059669", "#DC2626" )
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 5c22cab5-42c4-5d28-8460-1a9ef651ea43
 
 	/// Cumulative sector market-cap growth during the selected regime.
-	measure 'Cantillon Sector Growth %' =
-			AVERAGE ( fact_cantillon_attribution[sector_cap_growth_pct] ) / 100.0
+	measure 'Cantillon Sector Growth %' = AVERAGE ( fact_cantillon_attribution[sector_cap_growth_pct] ) / 100.0
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 881ccc10-533f-50bd-9c7c-974f93d14a94
 
 	/// Cumulative regional M2 expansion during the selected regime.
-	measure 'Cantillon M2 Growth %' =
-			AVERAGE ( fact_cantillon_attribution[regional_m2_growth_pct] ) / 100.0
+	measure 'Cantillon M2 Growth %' = AVERAGE ( fact_cantillon_attribution[regional_m2_growth_pct] ) / 100.0
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: b456af51-3b88-59d5-b7c5-4ab9f14e1ba2
 
 	/// Sector market-cap growth minus M2 expansion during the selected regime.
-	measure 'Cantillon Excess Over M2 %' =
-			AVERAGE ( fact_cantillon_attribution[excess_over_m2_pct] ) / 100.0
+	measure 'Cantillon Excess Over M2 %' = AVERAGE ( fact_cantillon_attribution[excess_over_m2_pct] ) / 100.0
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 1b9e02d1-63a2-56d0-8312-95671698aeca
 
 	/// 36-month rolling OLS liquidity sensitivity of sector YoY growth to M2 YoY growth.
-	measure 'Rolling Liquidity Beta (36M)' =
-			AVERAGE ( fact_cantillon_attribution[rolling_liquidity_beta] )
+	measure 'Rolling Liquidity Beta (36M)' = AVERAGE ( fact_cantillon_attribution[rolling_liquidity_beta] )
 		formatString: 0.00"x"
 		displayFolder: 03_Cantillon_Analytics
 		lineageTag: 36b15ad8-a159-5611-9f75-5d92770f9d26
@@ -620,9 +612,10 @@ table _Measures
 	partition _Measures = m
 		mode: import
 		source =
-			let
-				EmptyMeasureTable = #table(type table [Placeholder = text], {})
-			in
-				EmptyMeasureTable
+				let
+					EmptyMeasureTable = #table(type table [Placeholder = text], {})
+				in
+					EmptyMeasureTable
 
 	annotation PBI_ResultType = Table
+

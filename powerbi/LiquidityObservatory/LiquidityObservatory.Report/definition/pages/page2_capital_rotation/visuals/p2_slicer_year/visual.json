@@ -63,7 +63,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year Range (1800\u2013Present)'"
+                  "Value": "'Year Range (1800–Present)'"
                 }
               }
             },

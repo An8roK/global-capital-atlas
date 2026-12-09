@@ -7,7 +7,10 @@ model Model
 		returnErrorValuesAsNull
 
 annotation PBI_QueryOrder = ["DataSourceBaseUrl","dim_date","dim_region","dim_liquidity_tier","dim_sector","fact_liquidity","fact_capital_allocation","fact_cantillon_attribution","_Measures","Currency Toggle"]
+
 annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table dim_date
 ref table dim_region
@@ -20,3 +23,4 @@ ref table _Measures
 ref table 'Currency Toggle'
 
 ref cultureInfo en-US
+

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
   "displayName": "View in USD",
   "name": "bm_usd_currency",
   "options": {
@@ -9,7 +9,7 @@
     "suppressDisplay": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "page1_liquidity",
     "sections": {
       "page1_liquidity": {

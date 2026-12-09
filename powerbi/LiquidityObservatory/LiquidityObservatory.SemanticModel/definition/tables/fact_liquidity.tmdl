@@ -93,19 +93,12 @@ table fact_liquidity
 	partition fact_liquidity = m
 		mode: import
 		source =
-			let
-				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
-				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
-				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
-				RawBinary =
-					if IsHttpUrl then
-						Web.Contents(CleanBaseUrl, [RelativePath = "fact_liquidity.csv"])
-					else
-						File.Contents(CleanBaseUrl & "\" & "fact_liquidity.csv"),
-				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
-				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", Int64.Type}, {"region_code", type text}, {"tier_code", type text}, {"amount_local_bn", type number}, {"amount_usd_bn", type number}, {"yoy_growth_pct", type number}, {"share_of_global_tier_pct", type number}, {"is_definition_break", type logical}, {"break_note", type text}, {"is_carried_forward", type logical}, {"source_series_id", type text}})
-			in
-				TypedTable
+				let
+					Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/An8roK/global-capital-atlas/main/data/gold", [RelativePath = "fact_liquidity.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", Int64.Type}, {"region_code", type text}, {"tier_code", type text}, {"amount_local_bn", type number}, {"amount_usd_bn", type number}, {"yoy_growth_pct", type number}, {"share_of_global_tier_pct", type number}, {"is_definition_break", type logical}, {"break_note", type text}, {"is_carried_forward", type logical}, {"source_series_id", type text}})
+				in
+					TypedTable
 
 	annotation PBI_ResultType = Table
+

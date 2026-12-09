@@ -12,9 +12,10 @@ table 'Currency Toggle'
 	partition 'Currency Toggle' = m
 		mode: import
 		source =
-			let
-				CurrencyModes = #table(type table [#"Currency Mode" = text], {{"USD"}, {"Local"}})
-			in
-				CurrencyModes
+				let
+					CurrencyModes = #table(type table [#"Currency Mode" = text], {{"USD"}, {"Local"}})
+				in
+					CurrencyModes
 
 	annotation PBI_ResultType = Table
+

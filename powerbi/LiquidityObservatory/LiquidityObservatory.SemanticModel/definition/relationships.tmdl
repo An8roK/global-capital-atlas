@@ -29,3 +29,4 @@ relationship 77dd9b3a-950f-5a59-99c7-6691ccd5f75e
 relationship d6bccd06-6a89-5a99-8307-130c5fd69ba6
 	fromColumn: fact_cantillon_attribution.end_date_key
 	toColumn: dim_date.date_key
+

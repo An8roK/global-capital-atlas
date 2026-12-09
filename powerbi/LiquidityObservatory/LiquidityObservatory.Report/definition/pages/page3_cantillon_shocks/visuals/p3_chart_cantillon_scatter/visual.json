@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_chart_cantillon_scatter",
   "position": {
     "x": 648,
@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon End Share %"
+                }
+              },
+              "queryRef": "_Measures.Cantillon End Share %",
+              "nativeQueryRef": "Cantillon End Share %"
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -46,7 +64,8 @@
                 }
               },
               "queryRef": "_Measures.Rolling Liquidity Beta (36M)",
-              "nativeQueryRef": "Rolling Liquidity Beta (36M)"
+              "nativeQueryRef": "Rolling Liquidity Beta (36M)",
+              "active": true
             }
           ]
         },
@@ -65,24 +84,6 @@
               },
               "queryRef": "_Measures.Cantillon Sector Growth %",
               "nativeQueryRef": "Cantillon Sector Growth %"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Cantillon End Share %"
-                }
-              },
-              "queryRef": "_Measures.Cantillon End Share %",
-              "nativeQueryRef": "Cantillon End Share %"
             }
           ]
         }
