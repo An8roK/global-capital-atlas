@@ -1,0 +1,5 @@
+tier_code,tier_name,sort_order,description
+M0_CB,Monetary Base / Central Bank Assets,1,High-powered central bank money (monetary base or central bank total balance sheet assets).
+M1,M1 Narrow Money,2,Currency in circulation plus overnight/demand deposits (includes US savings deposits after May 2020 Reg D change).
+M2,M2 Intermediate Money,3,"M1 plus retail savings, small time deposits, and retail money market funds."
+M3,M3 / Broad Money,4,"Broadest monetary aggregate including institutional money funds, repos, and large time deposits (OECD M3 supplemented by World Bank Broad Money)."

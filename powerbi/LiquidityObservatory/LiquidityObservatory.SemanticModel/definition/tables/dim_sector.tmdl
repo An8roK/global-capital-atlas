@@ -1,0 +1,81 @@
+table dim_sector
+	lineageTag: e31216a6-b997-5956-8e87-927b911ceb83
+
+	column sector_id
+		dataType: string
+		lineageTag: 842a65de-e252-5a70-9a9f-d53222f66606
+		summarizeBy: none
+		sourceColumn: sector_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_industry_code
+		dataType: string
+		lineageTag: ff61c0f2-3ed2-584e-804c-13cb202e8337
+		summarizeBy: none
+		sourceColumn: raw_industry_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column raw_industry_name
+		dataType: string
+		lineageTag: 43ca8ba5-dd19-58f8-85e3-568de88f2ac8
+		summarizeBy: none
+		sourceColumn: raw_industry_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_sector
+		dataType: string
+		lineageTag: 955c6442-8dd7-5c86-ae82-d8855367acad
+		summarizeBy: none
+		sortByColumn: macro_sector_sort
+		sourceColumn: macro_sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_buffett_anchor
+		dataType: boolean
+		lineageTag: f755b212-d686-5c75-945b-0715a902bb92
+		summarizeBy: none
+		sourceColumn: is_buffett_anchor
+
+		annotation SummarizationSetBy = Automatic
+
+	column emergence_era
+		dataType: string
+		lineageTag: 28441625-f702-5902-ac6c-2012d6f7f1ca
+		summarizeBy: none
+		sourceColumn: emergence_era
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_sector_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5259cfff-daeb-5329-981f-ce22f30511d3
+		summarizeBy: none
+		sourceColumn: macro_sector_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_sector = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "dim_sector.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "dim_sector.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"sector_id", type text}, {"raw_industry_code", type text}, {"raw_industry_name", type text}, {"macro_sector", type text}, {"is_buffett_anchor", type logical}, {"emergence_era", type text}, {"macro_sector_sort", Int64.Type}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table

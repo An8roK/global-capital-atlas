@@ -1,0 +1,118 @@
+# Non-overlapping historical liquidity & macroeconomic regimes (1800–Present).
+# Used to annotate dim_date and drive Cantillon flow attribution in fact_cantillon_attribution.
+# regime_type must be one of: Expansion, Tightening, Crisis, Neutral.
+
+regimes:
+  - regime_name: Early Industrial & Canal Era (1800-1849)
+    regime_type: Expansion
+    start_date: "1800-01-01"
+    end_date: "1849-12-31"
+    description: Bank-chartered capital formation, canals, and early industrial transport.
+
+  - regime_name: Railroad & Gold Standard Boom (1850-1899)
+    regime_type: Expansion
+    start_date: "1850-01-01"
+    end_date: "1899-12-31"
+    description: Transcontinental railroad buildout dominating US and UK equity capitalization.
+
+  - regime_name: Early 20th Century & WWI Era (1900-1925)
+    regime_type: Neutral
+    start_date: "1900-01-01"
+    end_date: "1925-12-31"
+    description: Industrial consolidation (steel, oil, utilities), Federal Reserve founding (1913), and WWI financing.
+
+  - regime_name: Roaring Twenties Credit Boom (1926-1929)
+    regime_type: Expansion
+    start_date: "1926-01-01"
+    end_date: "1929-08-31"
+    description: Margin-fueled equity expansion prior to the 1929 crash.
+
+  - regime_name: Great Depression & Deflation (1929-1933)
+    regime_type: Crisis
+    start_date: "1929-09-01"
+    end_date: "1933-03-31"
+    description: Banking panics, severe money supply contraction, and equity collapse.
+
+  - regime_name: New Deal & WWII Mobilization (1933-1945)
+    regime_type: Expansion
+    start_date: "1933-04-01"
+    end_date: "1945-08-31"
+    description: Gold devaluation, fiscal expansion, and yield-curve-controlled wartime financing.
+
+  - regime_name: Bretton Woods Industrial Boom (1945-1969)
+    regime_type: Expansion
+    start_date: "1945-09-01"
+    end_date: "1969-12-31"
+    description: Post-war reconstruction, consumer economy rise, and stable dollar-gold anchor.
+
+  - regime_name: Stagflation & Gold Window Closure (1970-1979)
+    regime_type: Crisis
+    start_date: "1970-01-01"
+    end_date: "1979-09-30"
+    description: End of Bretton Woods (1971), oil shocks, high inflation, and energy/materials rotation.
+
+  - regime_name: Volcker Disinflation & Tightening (1979-1982)
+    regime_type: Tightening
+    start_date: "1979-10-01"
+    end_date: "1982-08-31"
+    description: Aggressive Federal Reserve rate hikes to break entrenched inflation.
+
+  - regime_name: Great Moderation & Financialization (1982-1994)
+    regime_type: Neutral
+    start_date: "1982-09-01"
+    end_date: "1994-12-31"
+    description: Disinflationary tailwinds, falling yields, and institutional capital expansion.
+
+  - regime_name: Dot-Com Liquidity & Tech Bubble (1995-2000)
+    regime_type: Expansion
+    start_date: "1995-01-01"
+    end_date: "2000-03-31"
+    description: Internet commercialization, Y2K liquidity injection, and surging Tech & Telecom share.
+
+  - regime_name: Dot-Com Bust & Post-9/11 Easing (2000-2003)
+    regime_type: Crisis
+    start_date: "2000-04-01"
+    end_date: "2003-03-31"
+    description: Tech valuation unwind and defensive rotation into Staples, Healthcare, and Financials.
+
+  - regime_name: Global Credit & Housing Boom (2003-2007)
+    regime_type: Expansion
+    start_date: "2003-04-01"
+    end_date: "2007-11-30"
+    description: Global credit expansion, EM commodity supercycle, and financial sector leverage.
+
+  - regime_name: 2008 GFC & Acute Credit Freeze (2007-2009)
+    regime_type: Crisis
+    start_date: "2007-12-01"
+    end_date: "2009-03-31"
+    description: Global Financial Crisis, banking deleveraging, and emergency central bank facilities.
+
+  - regime_name: Post-GFC QE Era (2009-2014)
+    regime_type: Expansion
+    start_date: "2009-04-01"
+    end_date: "2014-12-31"
+    description: ZIRP and QE1-QE3 across Fed, BoJ, and BoE expanding central bank balance sheets.
+
+  - regime_name: Fed Normalization & QT1 (2015-2020)
+    regime_type: Tightening
+    start_date: "2015-01-01"
+    end_date: "2020-02-29"
+    description: Gradual Fed rate hikes and balance sheet runoff alongside ECB/BoJ negative rates.
+
+  - regime_name: COVID-19 Liquidity Shock (2020-2021)
+    regime_type: Expansion
+    start_date: "2020-03-01"
+    end_date: "2021-12-31"
+    description: Unprecedented synchronized fiscal + monetary stimulus (~40% US M2 surge) and Tech/growth skew.
+
+  - regime_name: 2022-2023 Global QT & Inflation Fight (2022-2023)
+    regime_type: Tightening
+    start_date: "2022-01-01"
+    end_date: "2023-10-31"
+    description: Fastest global tightening cycle in 40 years; M2 contraction and rate repricing.
+
+  - regime_name: AI Capex & Late-Cycle Liquidity (2023-Present)
+    regime_type: Neutral
+    start_date: "2023-11-01"
+    end_date: "2099-12-31"
+    description: Policy rate plateau/easing, AI infrastructure concentration in mega-cap Tech, and resilient Staples.

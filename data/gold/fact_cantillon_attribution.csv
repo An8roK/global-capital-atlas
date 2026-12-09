@@ -1,0 +1,129 @@
+regime_name,regime_type,start_date_key,end_date_key,region_code,macro_sector,start_share_pct,end_share_pct,delta_share_bps,sector_cap_growth_pct,regional_m2_growth_pct,excess_over_m2_pct,rolling_liquidity_beta
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Consumer Discretionary & Other,8.2178,7.5635,-65.43,143.2758,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Consumer Staples,8.9986,7.6859,-131.27,125.7637,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Energy & Materials,30.5845,26.8751,-370.94,132.2638,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Financials,0.8779,2.6733,179.54,704.8976,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Healthcare,0.669,0.7459,7.69,194.7097,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Industrials & Transport,36.2165,34.7566,-145.99,153.6664,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Technology & Software,1.4866,1.5922,10.56,183.0902,,,
+Roaring Twenties Credit Boom (1926-1929),Expansion,19260731,19290831,US,Utilities & Telecom,12.9491,18.1075,515.84,269.6172,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Consumer Discretionary & Other,7.4338,6.966,-46.78,-81.2755,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Consumer Staples,7.475,14.8701,739.51,-60.2498,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Energy & Materials,27.5575,24.254,-330.35,-82.4135,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Financials,2.6024,2.7466,14.42,-78.9112,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Healthcare,0.7072,1.019,31.19,-71.2051,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Industrials & Transport,34.3182,22.3147,-1200.35,-87.0072,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Technology & Software,1.5966,1.485,-11.17,-81.4157,,,
+Great Depression & Deflation (1929-1933),Crisis,19290930,19330331,US,Utilities & Telecom,18.3094,26.3446,803.53,-71.2489,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Consumer Discretionary & Other,7.2747,9.6082,233.36,330.9226,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Consumer Staples,15.8409,10.5983,-524.26,118.2851,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Energy & Materials,25.1961,29.6084,441.23,283.3988,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Financials,2.4808,1.9805,-50.03,160.463,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Healthcare,0.9584,1.3241,36.57,350.7491,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Industrials & Transport,23.7553,31.7647,800.94,336.2679,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Technology & Software,1.5479,2.0363,48.84,329.202,,,
+New Deal & WWII Mobilization (1933-1945),Expansion,19330430,19450831,US,Utilities & Telecom,22.9459,13.0796,-986.63,85.9772,,,
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Consumer Discretionary & Other,9.8381,9.8691,3.1,1049.4579,,,8.75
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Consumer Staples,10.7363,13.7287,299.24,1365.2176,,,4.1855
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Energy & Materials,29.3049,19.7211,-958.38,671.1117,,,6.3599
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Financials,2.0379,4.7949,275.69,2595.9399,,,-1.8877
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Healthcare,1.3609,5.5686,420.77,4588.4778,,,2.0715
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Industrials & Transport,32.1487,20.5132,-1163.55,631.1337,,,7.0054
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Technology & Software,2.0531,12.4653,1041.22,6856.8841,,,7.4191
+Bretton Woods Industrial Boom (1945-1969),Expansion,19450930,19691231,US,Utilities & Telecom,12.5201,13.3392,81.91,1120.8089,,,0.6518
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Consumer Discretionary & Other,9.6541,9.2044,-44.97,59.4816,146.6418,-87.1602,-1.6598
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Consumer Staples,14.0437,10.3299,-371.38,23.0387,146.6418,-123.6031,-1.1257
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Energy & Materials,19.5568,22.9692,341.24,96.4598,146.6418,-50.182,0.1223
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Financials,4.7747,11.3314,655.67,296.9763,146.6418,150.3345,1.0501
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Healthcare,5.9327,4.8677,-106.51,37.244,146.6418,-109.3978,-4.4307
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Industrials & Transport,20.1796,18.5388,-164.08,53.6721,146.6418,-92.9697,0.7213
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Technology & Software,12.6612,9.5009,-316.03,25.5205,146.6418,-121.1213,-0.6973
+Stagflation & Gold Window Closure (1970-1979),Crisis,19700131,19790930,US,Utilities & Telecom,13.1971,13.2577,6.05,68.0401,146.6418,-78.6017,3.9727
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Consumer Discretionary & Other,9.1033,11.0462,194.28,26.1525,26.3421,-0.1896,8.249
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Consumer Staples,10.0026,10.9116,90.9,13.4122,26.3421,-12.9299,6.4817
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Energy & Materials,24.1555,19.6676,-448.79,-15.3513,26.3421,-41.6934,-21.6756
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Financials,11.1564,11.3834,22.7,6.08,26.3421,-20.2621,5.7537
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Healthcare,4.8561,6.4916,163.56,38.9811,26.3421,12.639,3.0743
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Industrials & Transport,18.401,15.8125,-258.85,-10.6604,26.3421,-37.0025,2.7246
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Technology & Software,9.37,10.3239,95.39,14.5489,26.3421,-11.7932,4.2772
+Volcker Disinflation & Tightening (1979-1982),Tightening,19791031,19820831,US,Utilities & Telecom,12.955,14.3633,140.82,15.2658,26.3421,-11.0763,5.2272
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Consumer Discretionary & Other,11.0715,13.9496,287.81,390.9693,87.6285,303.3408,8.2698
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Consumer Staples,10.7579,9.4913,-126.66,243.7956,87.6285,156.1671,10.5202
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Energy & Materials,19.5086,11.6896,-781.9,133.4927,87.6285,45.8642,-1.59
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Financials,11.3393,15.6571,431.78,438.0538,87.6285,350.4253,5.3136
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Healthcare,6.5392,8.5482,200.9,409.3878,87.6285,321.7593,16.0524
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Industrials & Transport,16.0739,16.2265,15.26,293.3725,87.6285,205.7441,3.4471
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Technology & Software,10.4481,10.7278,27.98,300.1073,87.6285,212.4788,2.0469
+Great Moderation & Financialization (1982-1994),Neutral,19820930,19941231,US,Utilities & Telecom,14.2615,13.7099,-55.16,274.6006,87.6285,186.9722,-0.286
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Consumer Discretionary & Other,13.5781,10.3404,-323.77,138.545,34.8462,103.6987,1.0867
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Consumer Staples,9.4681,4.6425,-482.55,53.591,34.8462,18.7447,-5.7435
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Energy & Materials,11.6992,5.5648,-613.43,48.9944,34.8462,14.1481,-10.7901
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Financials,15.6766,13.2089,-246.77,163.9289,34.8462,129.0827,-12.1421
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Healthcare,8.4929,9.475,98.21,249.4572,34.8462,214.6109,-0.8244
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Industrials & Transport,16.6139,11.7554,-485.85,121.6357,34.8462,86.7895,-6.9512
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Technology & Software,10.8887,34.368,2347.93,888.6727,34.8462,853.8264,2.7012
+Dot-Com Liquidity & Tech Bubble (1995-2000),Expansion,19950131,20000331,US,Utilities & Telecom,13.5826,10.645,-293.77,145.4898,34.8462,110.6435,10.6212
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Consumer Discretionary & Other,10.8549,15.1542,429.93,-14.8734,23.0761,-37.9495,-5.7278
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Consumer Staples,4.2085,7.4653,325.69,8.1636,23.0761,-14.9125,2.9962
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Energy & Materials,5.7463,7.3213,157.51,-22.3109,23.0761,-45.3871,-3.9471
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Financials,14.3702,22.365,799.47,-5.1012,23.0761,-28.1773,-1.9779
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Healthcare,8.8392,13.3254,448.62,-8.0771,23.0761,-31.1532,-2.5088
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Industrials & Transport,11.9953,10.2496,-174.56,-47.8979,23.0761,-70.974,1.1869
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Technology & Software,33.3263,15.484,-1784.23,-71.6695,23.0761,-94.7456,-18.4732
+Dot-Com Bust & Post-9/11 Easing (2000-2003),Crisis,20000430,20030331,US,Utilities & Telecom,10.6594,8.6351,-202.43,-50.604,23.0761,-73.6801,-0.4376
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Consumer Discretionary & Other,15.6264,15.108,-51.84,81.0228,26.2341,54.7887,-1.9411
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Consumer Staples,7.3414,6.5983,-74.32,68.2805,26.2341,42.0463,4.7623
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Energy & Materials,7.3327,12.3848,505.22,216.2384,26.2341,190.0042,-3.7141
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Financials,22.0425,18.1883,-385.42,54.4959,26.2341,28.2617,-0.1258
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Healthcare,13.6833,9.5067,-417.66,30.0844,26.2341,3.8503,0.8271
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Industrials & Transport,10.1431,11.5366,139.35,112.957,26.2341,86.7229,2.0628
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Technology & Software,15.1826,16.9974,181.48,109.6139,26.2341,83.3798,4.1735
+Global Credit & Housing Boom (2003-2007),Expansion,20030430,20071130,US,Utilities & Telecom,8.6481,9.6799,103.18,109.5733,26.2341,83.3392,7.7938
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Consumer Discretionary & Other,15.1631,15.0492,-11.39,-51.4251,11.9983,-63.4234,-11.2796
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Consumer Staples,7.1457,8.6901,154.45,-40.4792,11.9983,-52.4775,-9.6994
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Energy & Materials,12.376,13.9169,154.09,-44.9637,11.9983,-56.962,-13.5518
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Financials,17.8918,11.0174,-687.44,-69.8623,11.9983,-81.8607,-15.6645
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Healthcare,9.9135,13.1828,326.93,-34.9171,11.9983,-46.9154,-6.1274
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Industrials & Transport,11.4452,10.2291,-121.61,-56.2578,11.9983,-68.2562,-13.4413
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Technology & Software,16.4565,17.2126,75.61,-48.8089,11.9983,-60.8072,-12.1277
+2008 GFC & Acute Credit Freeze (2007-2009),Crisis,20071231,20090331,US,Utilities & Telecom,9.6081,10.7017,109.36,-45.4869,11.9983,-57.4852,-11.1892
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Consumer Discretionary & Other,15.426,16.2901,86.41,171.7436,39.7011,132.0425,-3.9592
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Consumer Staples,8.3628,7.1713,-119.15,120.6667,39.7011,80.9656,-1.0059
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Energy & Materials,13.7856,9.1038,-468.18,69.9362,39.7011,30.2351,-5.4486
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Financials,11.7558,14.987,323.13,228.0603,39.7011,188.3592,-7.1206
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Healthcare,12.0334,11.1833,-85.01,139.1504,39.7011,99.4493,-5.5663
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Industrials & Transport,10.3606,12.3836,202.3,207.5755,39.7011,167.8744,-7.7928
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Technology & Software,17.8965,19.5538,165.73,181.1589,39.7011,141.4578,-4.9851
+Post-GFC QE Era (2009-2014),Expansion,20090430,20141231,US,Utilities & Telecom,10.3794,9.3269,-105.25,131.2359,39.7011,91.5348,-3.0021
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Consumer Discretionary & Other,16.3716,16.6242,25.26,41.4264,31.226,10.2004,-2.1725
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Consumer Staples,7.0174,5.8169,-120.05,15.4509,31.226,-15.7751,8.3986
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Energy & Materials,9.1188,4.8508,-426.8,-25.9106,31.226,-57.1366,-2.6683
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Financials,15.3386,15.7374,39.88,42.8987,31.226,11.6727,3.4778
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Healthcare,11.1178,9.7409,-137.69,22.0282,31.226,-9.1978,-1.7544
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Industrials & Transport,12.4522,11.3646,-108.76,27.1126,31.226,-4.1134,2.0651
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Technology & Software,19.2926,27.6145,832.19,99.3557,31.226,68.1297,0.3517
+Fed Normalization & QT1 (2015-2020),Tightening,20150131,20200229,US,Utilities & Telecom,9.291,8.2507,-104.03,23.683,31.226,-7.5429,5.7033
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Consumer Discretionary & Other,16.779,16.374,-40.49,59.2883,34.0131,25.2752,0.8193
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Consumer Staples,5.8156,4.2542,-156.13,19.4053,34.0131,-14.6078,-0.0797
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Energy & Materials,4.5532,4.2732,-28.0,53.1886,34.0131,19.1754,-0.1553
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Financials,15.2864,13.2368,-204.96,41.3423,34.0131,7.3292,-0.2957
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Healthcare,10.0331,8.8225,-121.05,43.5333,34.0131,9.5202,0.8199
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Industrials & Transport,11.33,13.1272,179.73,89.12,34.0131,55.1069,1.2042
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Technology & Software,27.9355,34.504,656.85,101.6072,34.0131,67.5941,1.463
+COVID-19 Liquidity Shock (2020-2021),Expansion,20200331,20211231,US,Utilities & Telecom,8.2673,5.4079,-285.94,6.7717,34.0131,-27.2415,-0.5767
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Consumer Discretionary & Other,16.1245,15.2683,-85.62,-17.631,-4.2139,-13.4171,1.5371
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Consumer Staples,4.5339,4.7243,19.03,-9.3602,-4.2139,-5.1463,0.4387
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Energy & Materials,4.3347,6.0716,173.69,21.8446,-4.2139,26.0585,0.3395
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Financials,13.4024,12.7331,-66.92,-17.3554,-4.2139,-13.1415,1.152
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Healthcare,9.0977,9.523,42.53,-8.9456,-4.2139,-4.7316,0.9983
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Industrials & Transport,12.9674,12.2555,-71.18,-17.7871,-4.2139,-13.5731,2.4088
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Technology & Software,33.9868,34.4441,45.73,-11.8414,-4.2139,-7.6274,2.0929
+2022-2023 Global QT & Inflation Fight (2022-2023),Tightening,20220131,20231031,US,Utilities & Telecom,5.5526,4.98,-57.25,-21.9815,-4.2139,-17.7676,0.8076
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Consumer Discretionary & Other,15.7474,12.4567,-329.07,45.5584,13.5534,32.005,-1.7917
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Consumer Staples,4.7404,2.7641,-197.62,7.2972,13.5534,-6.2562,0.3561
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Energy & Materials,5.8828,4.6518,-123.1,45.505,13.5534,31.9516,4.2706
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Financials,12.8649,10.2931,-257.19,47.224,13.5534,33.6707,0.3825
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Healthcare,9.3459,7.8505,-149.54,54.5667,13.5534,41.0133,1.7002
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Industrials & Transport,11.5753,12.0979,52.26,92.317,13.5534,78.7637,1.7304
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Technology & Software,34.7079,44.7414,1003.35,137.2043,13.5534,123.6509,-1.6359
+AI Capex & Late-Cycle Liquidity (2023-Present),Neutral,20231130,20261031,US,Utilities & Telecom,5.1354,5.1446,0.92,84.3401,13.5534,70.7867,3.8315

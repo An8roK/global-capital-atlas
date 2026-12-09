@@ -1,0 +1,31 @@
+relationship 43027451-2c52-58c9-994f-23716f5c241d
+	fromColumn: fact_liquidity.date_key
+	toColumn: dim_date.date_key
+
+relationship 12b83635-bb5b-5584-ac22-579f4360824f
+	fromColumn: fact_liquidity.region_code
+	toColumn: dim_region.region_code
+
+relationship 2498f8f8-c2c4-5667-8443-f88842e3d0b9
+	fromColumn: fact_liquidity.tier_code
+	toColumn: dim_liquidity_tier.tier_code
+
+relationship 0d370b65-ef87-5c63-8564-26681e77be27
+	fromColumn: fact_capital_allocation.date_key
+	toColumn: dim_date.date_key
+
+relationship 01c05ab8-7663-5178-b5cd-72154e136ece
+	fromColumn: fact_capital_allocation.region_code
+	toColumn: dim_region.region_code
+
+relationship 398a8689-196a-5194-be21-4c3ef0b97f16
+	fromColumn: fact_capital_allocation.sector_id
+	toColumn: dim_sector.sector_id
+
+relationship 77dd9b3a-950f-5a59-99c7-6691ccd5f75e
+	fromColumn: fact_cantillon_attribution.region_code
+	toColumn: dim_region.region_code
+
+relationship d6bccd06-6a89-5a99-8307-130c5fd69ba6
+	fromColumn: fact_cantillon_attribution.end_date_key
+	toColumn: dim_date.date_key

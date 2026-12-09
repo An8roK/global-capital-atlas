@@ -1,0 +1,7 @@
+region_code,region_name,currency_code,economic_bloc
+US,United States,USD,DM
+EZ,Euro Area,EUR,DM
+JP,Japan,JPY,DM
+CN,China,CNY,EM
+UK,United Kingdom,GBP,DM
+IN,India,INR,EM

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "page1_liquidity",
+    "page2_capital_rotation",
+    "page3_cantillon_shocks",
+    "page4_regional_deepdive"
+  ],
+  "activePageName": "page1_liquidity"
+}

@@ -1,0 +1,128 @@
+table fact_cantillon_attribution
+	lineageTag: c994ecf7-a84d-55ce-b03f-cc972a0eb4a8
+
+	column regime_name
+		dataType: string
+		lineageTag: f2c9a0d7-33e9-58df-b18d-7f1a50ec0b34
+		summarizeBy: none
+		sourceColumn: regime_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime_type
+		dataType: string
+		lineageTag: f6653894-0ba4-55ba-86c3-dd747612176b
+		summarizeBy: none
+		sourceColumn: regime_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 572d6fb6-43df-5db0-a250-2c33678249cb
+		summarizeBy: none
+		sourceColumn: start_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 65379e13-b421-5634-85b4-e325fbcfed43
+		summarizeBy: none
+		sourceColumn: end_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		lineageTag: d84576e8-dac4-57b5-886a-8d77625db2f3
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_sector
+		dataType: string
+		lineageTag: f1415a53-861d-522e-89ba-4fb139618f51
+		summarizeBy: none
+		sourceColumn: macro_sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_share_pct
+		dataType: double
+		lineageTag: 18d26d41-6f8c-5cd3-9d0a-0813132be7e7
+		summarizeBy: average
+		sourceColumn: start_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_share_pct
+		dataType: double
+		lineageTag: ec24a263-be1a-523e-88e1-a5c7c0b473aa
+		summarizeBy: average
+		sourceColumn: end_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta_share_bps
+		dataType: double
+		lineageTag: 08d69796-2b61-5ac8-b0b5-3d9a86488a42
+		summarizeBy: sum
+		sourceColumn: delta_share_bps
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector_cap_growth_pct
+		dataType: double
+		lineageTag: 8dd83c33-5076-5ad9-babe-b8949c0466fa
+		summarizeBy: average
+		sourceColumn: sector_cap_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional_m2_growth_pct
+		dataType: double
+		lineageTag: 3773f6bb-3cd8-5d14-9a74-7c5505a0fab3
+		summarizeBy: average
+		sourceColumn: regional_m2_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column excess_over_m2_pct
+		dataType: double
+		lineageTag: bc49a86d-612e-50e6-a9a1-e7161c38f02d
+		summarizeBy: average
+		sourceColumn: excess_over_m2_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column rolling_liquidity_beta
+		dataType: double
+		lineageTag: 924000c8-716c-5b94-8020-ebbcb64da52a
+		summarizeBy: average
+		sourceColumn: rolling_liquidity_beta
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cantillon_attribution = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "fact_cantillon_attribution.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "fact_cantillon_attribution.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"regime_name", type text}, {"regime_type", type text}, {"start_date_key", Int64.Type}, {"end_date_key", Int64.Type}, {"region_code", type text}, {"macro_sector", type text}, {"start_share_pct", type number}, {"end_share_pct", type number}, {"delta_share_bps", type number}, {"sector_cap_growth_pct", type number}, {"regional_m2_growth_pct", type number}, {"excess_over_m2_pct", type number}, {"rolling_liquidity_beta", type number}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table

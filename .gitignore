@@ -20,3 +20,8 @@ node_modules/
 dist/
 build/
 *.log
+
+# Data caches & local analytical database
+data/raw/
+data/observatory.duckdb
+data/observatory.duckdb.wal

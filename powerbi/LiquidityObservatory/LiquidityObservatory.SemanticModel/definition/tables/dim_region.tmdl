@@ -1,0 +1,54 @@
+table dim_region
+	lineageTag: 4c388fd0-bbab-58a9-b2e6-226a000511a4
+
+	column region_code
+		dataType: string
+		lineageTag: 21f4e55f-c2ad-5b4f-99e0-5aad614fdce8
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 2e96ba84-9259-5812-9249-9b871765b8f4
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		lineageTag: ab13fcf9-d601-593d-ab3d-767e390ced86
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column economic_bloc
+		dataType: string
+		lineageTag: 2df82b38-83a5-58a3-972a-f9c0f420847d
+		summarizeBy: none
+		sourceColumn: economic_bloc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_region = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "dim_region.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "dim_region.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"region_code", type text}, {"region_name", type text}, {"currency_code", type text}, {"economic_bloc", type text}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table

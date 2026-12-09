@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataSourceBaseUrl","dim_date","dim_region","dim_liquidity_tier","dim_sector","fact_liquidity","fact_capital_allocation","fact_cantillon_attribution","_Measures","Currency Toggle"]
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table dim_date
+ref table dim_region
+ref table dim_liquidity_tier
+ref table dim_sector
+ref table fact_liquidity
+ref table fact_capital_allocation
+ref table fact_cantillon_attribution
+ref table _Measures
+ref table 'Currency Toggle'
+
+ref cultureInfo en-US

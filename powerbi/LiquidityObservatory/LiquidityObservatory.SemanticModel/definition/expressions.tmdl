@@ -1,0 +1,6 @@
+/// Base folder path (local development, must be an absolute path for File.Contents) or raw GitHub HTTPS URL (zero-gateway Entra ID refresh).
+/// Cloud toggle example: "https://raw.githubusercontent.com/<user>/<repo>/main/data/gold"
+expression DataSourceBaseUrl = "C:\Projects\global-capital-atlas\data\gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1ea4e8cd-f45c-5304-9eb5-10b62b049469
+
+	annotation PBI_ResultType = Text

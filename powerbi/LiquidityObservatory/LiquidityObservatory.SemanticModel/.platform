@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LiquidityObservatory"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "57da61d9-8d78-555f-b494-160a6ff58776"
+  }
+}

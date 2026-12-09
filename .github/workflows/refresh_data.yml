@@ -1,0 +1,49 @@
+name: Monthly Observatory Data Refresh
+
+on:
+  schedule:
+    # Run on the 5th of every month at 06:00 UTC after monthly FRED & Ken French releases.
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-gold-layer:
+    name: Refresh Gold Star Schema & Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ETL refresh, export Gold tables, and validate
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          python main.py --refresh --export --validate
+
+      - name: Commit updated Gold tables if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gold/
+          if git diff --cached --quiet; then
+            echo "No changes detected in data/gold/; skipping commit."
+          else
+            git commit -m "chore(data): monthly Gold Star Schema refresh [skip ci]"
+            git push
+          fi

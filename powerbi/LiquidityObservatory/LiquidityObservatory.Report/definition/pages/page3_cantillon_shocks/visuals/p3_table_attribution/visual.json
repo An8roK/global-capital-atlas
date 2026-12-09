@@ -1,0 +1,230 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p3_table_attribution",
+  "position": {
+    "x": 16,
+    "y": 518,
+    "z": 8,
+    "height": 188,
+    "width": 1248,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_cantillon_attribution"
+                    }
+                  },
+                  "Property": "macro_sector"
+                }
+              },
+              "queryRef": "fact_cantillon_attribution.macro_sector",
+              "nativeQueryRef": "Macro Sector",
+              "active": true,
+              "displayName": "Macro Sector"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon Start Share %"
+                }
+              },
+              "queryRef": "_Measures.Cantillon Start Share %",
+              "nativeQueryRef": "Start Share %",
+              "displayName": "Start Share %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon End Share %"
+                }
+              },
+              "queryRef": "_Measures.Cantillon End Share %",
+              "nativeQueryRef": "End Share %",
+              "displayName": "End Share %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon Share Delta (bps)"
+                }
+              },
+              "queryRef": "_Measures.Cantillon Share Delta (bps)",
+              "nativeQueryRef": "Delta Share (bps)",
+              "displayName": "Delta Share (bps)",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon Sector Growth %"
+                }
+              },
+              "queryRef": "_Measures.Cantillon Sector Growth %",
+              "nativeQueryRef": "Sector Cap Growth %",
+              "displayName": "Sector Cap Growth %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cantillon Excess Over M2 %"
+                }
+              },
+              "queryRef": "_Measures.Cantillon Excess Over M2 %",
+              "nativeQueryRef": "Excess Over M2 %",
+              "displayName": "Excess Over M2 %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Rolling Liquidity Beta (36M)"
+                }
+              },
+              "queryRef": "_Measures.Rolling Liquidity Beta (36M)",
+              "nativeQueryRef": "Rolling Liquidity Beta (36M)",
+              "displayName": "Rolling Liquidity Beta (36M)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Regime Cantillon Flow Attribution Detail'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

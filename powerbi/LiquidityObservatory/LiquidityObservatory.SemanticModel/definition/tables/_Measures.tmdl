@@ -1,0 +1,628 @@
+table _Measures
+	lineageTag: b2db258e-b743-53bb-9538-f3612b987197
+
+	/// Global M2 / Broad Liquidity in USD Trillions (US M2 + non-US M3 on common AsOfDate).
+	measure 'Global M2 Liquidity (USD Bn)' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        dim_liquidity_tier[tier_code] IN { "M2", "M3" }
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AsOfDateKey ),
+			        SUMX (
+			            VALUES ( dim_region[region_code] ),
+			            VAR RegCode = dim_region[region_code]
+			            VAR TargetTier = IF ( RegCode = "US", "M2", "M3" )
+			            RETURN
+			                CALCULATE (
+			                    SUM ( fact_liquidity[amount_usd_bn] ),
+			                    dim_liquidity_tier[tier_code] = TargetTier,
+			                    fact_liquidity[date_key] = AsOfDateKey
+			                )
+			        )
+			    )
+		formatString: $#,##0,.0"T"
+		displayFolder: 01_Liquidity
+		lineageTag: 22ddbf11-9e7b-5ad1-8d39-1cdf6015a069
+
+	/// Broad Money (M3) in USD Trillions evaluated on a common AsOfDate (no tier double-counting).
+	measure 'Broad Money M3 (USD Bn)' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        dim_liquidity_tier[tier_code] = "M3"
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AsOfDateKey ),
+			        SUMX (
+			            VALUES ( dim_region[region_code] ),
+			            CALCULATE (
+			                SUM ( fact_liquidity[amount_usd_bn] ),
+			                dim_liquidity_tier[tier_code] = "M3",
+			                fact_liquidity[date_key] = AsOfDateKey
+			            )
+			        )
+			    )
+		formatString: $#,##0,.0"T"
+		displayFolder: 01_Liquidity
+		lineageTag: 5be21e20-5664-5ee4-b5ed-f52fb5f8c28e
+
+	/// Semi-additive latest-date liquidity stock in USD Trillions evaluated on a common AsOfDate.
+	measure 'Total Liquidity (USD Bn)' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AsOfDateKey ),
+			        SUMX (
+			            VALUES ( dim_region[region_code] ),
+			            CALCULATE (
+			                SUM ( fact_liquidity[amount_usd_bn] ),
+			                fact_liquidity[date_key] = AsOfDateKey
+			            )
+			        )
+			    )
+		formatString: $#,##0,.0"T"
+		displayFolder: 01_Liquidity
+		lineageTag: 067c4c66-a6a4-531e-a7c9-66a564720150
+
+	/// Semi-additive latest-date liquidity in local currency Trillions (single-region context only).
+	measure 'Total Liquidity (Local Bn)' =
+			VAR AsOfDateKey =
+			    CALCULATE ( MAX ( fact_liquidity[date_key] ) )
+			VAR DistinctCurrencies =
+			    DISTINCTCOUNT ( dim_region[currency_code] )
+			RETURN
+			    IF (
+			        DistinctCurrencies = 1 && NOT ISBLANK ( AsOfDateKey ),
+			        CALCULATE (
+			            SUM ( fact_liquidity[amount_local_bn] ),
+			            fact_liquidity[date_key] = AsOfDateKey
+			        ),
+			        BLANK ()
+			    )
+		formatString: #,##0,.0"T"
+		displayFolder: 01_Liquidity
+		lineageTag: 54f40a37-fbe4-5321-a2c7-b45e7cef7426
+
+	/// Switches dynamically between USD and Local Currency Trillions via Currency Toggle.
+	measure 'Selected Liquidity (USD / Local)' =
+			VAR Mode =
+			    SELECTEDVALUE ( 'Currency Toggle'[Currency Mode], "USD" )
+			RETURN
+			    SWITCH (
+			        Mode,
+			        "Local", [Total Liquidity (Local Bn)],
+			        [Total Liquidity (USD Bn)]
+			    )
+		formatString: #,##0,.0"T"
+		displayFolder: 01_Liquidity
+		lineageTag: 7d2e8d75-aa83-5268-b939-56f0a27c32ac
+
+	/// Region's percentage share of global liquidity on the common AsOfDate (sums to exact 100%).
+	measure 'Global Liquidity Share %' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region )
+			    )
+			VAR RegionLiquidity =
+			    SUMX (
+			        VALUES ( dim_region[region_code] ),
+			        CALCULATE (
+			            SUM ( fact_liquidity[amount_usd_bn] ),
+			            fact_liquidity[date_key] = AsOfDateKey
+			        )
+			    )
+			VAR GlobalTierLiquidity =
+			    CALCULATE (
+			        SUM ( fact_liquidity[amount_usd_bn] ),
+			        REMOVEFILTERS ( dim_region ),
+			        fact_liquidity[date_key] = AsOfDateKey
+			    )
+			RETURN
+			    DIVIDE ( RegionLiquidity, GlobalTierLiquidity )
+		formatString: 0.0%
+		displayFolder: 01_Liquidity
+		lineageTag: bb51f6c5-da4c-525f-87f2-faa6cb864952
+
+	/// Region's exact percentage share of global M3 Broad Money on the common AsOfDate.
+	measure 'Global Broad Money Share %' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        dim_liquidity_tier[tier_code] = "M3"
+			    )
+			VAR RegionM3 =
+			    SUMX (
+			        VALUES ( dim_region[region_code] ),
+			        CALCULATE (
+			            SUM ( fact_liquidity[amount_usd_bn] ),
+			            dim_liquidity_tier[tier_code] = "M3",
+			            fact_liquidity[date_key] = AsOfDateKey
+			        )
+			    )
+			VAR GlobalM3 =
+			    CALCULATE (
+			        SUM ( fact_liquidity[amount_usd_bn] ),
+			        REMOVEFILTERS ( dim_region ),
+			        dim_liquidity_tier[tier_code] = "M3",
+			        fact_liquidity[date_key] = AsOfDateKey
+			    )
+			RETURN
+			    DIVIDE ( RegionM3, GlobalM3 )
+		formatString: 0.0%
+		displayFolder: 01_Liquidity
+		lineageTag: 8390f318-bf09-53ec-911d-f6dc7e80cb68
+
+	/// Year-over-year USD liquidity impulse on common AsOfDate (defaults to M3 Broad Money to avoid tier overlap).
+	measure 'YoY Liquidity Impulse % (USD)' =
+			VAR SelectedTier =
+			    SELECTEDVALUE ( dim_liquidity_tier[tier_code], "M3" )
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_liquidity[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        dim_liquidity_tier[tier_code] = SelectedTier
+			    )
+			VAR CurrentDate =
+			    CALCULATE ( MAX ( dim_date[date] ), dim_date[date_key] = AsOfDateKey )
+			VAR PriorYearDate =
+			    EOMONTH ( CurrentDate, -12 )
+			VAR CurrentVal =
+			    SUMX (
+			        VALUES ( dim_region[region_code] ),
+			        CALCULATE (
+			            SUM ( fact_liquidity[amount_usd_bn] ),
+			            dim_liquidity_tier[tier_code] = SelectedTier,
+			            fact_liquidity[date_key] = AsOfDateKey
+			        )
+			    )
+			VAR PriorVal =
+			    SUMX (
+			        VALUES ( dim_region[region_code] ),
+			        CALCULATE (
+			            SUM ( fact_liquidity[amount_usd_bn] ),
+			            REMOVEFILTERS ( dim_date ),
+			            dim_date[date] = PriorYearDate,
+			            dim_liquidity_tier[tier_code] = SelectedTier
+			        )
+			    )
+			RETURN
+			    DIVIDE ( CurrentVal - PriorVal, PriorVal )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01_Liquidity
+		lineageTag: 3f9f77dd-b747-5acd-a9af-e8e00b589edf
+
+	/// Domestic local-currency YoY monetary growth.
+	measure 'YoY Liquidity Impulse % (Local)' =
+			VAR MaxDateKey =
+			    CALCULATE ( MAX ( fact_liquidity[date_key] ) )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( fact_liquidity[yoy_growth_pct] ) / 100.0,
+			        fact_liquidity[date_key] = MaxDateKey
+			    )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01_Liquidity
+		lineageTag: b212f674-0659-5920-b252-5f0f651086b3
+
+	/// YoY monetary impulse excluding structural definition breaks (e.g. May 2020 US M1).
+	measure 'YoY Liquidity Impulse % (Clean / Excl. Breaks)' =
+			VAR HasBreakInWindow =
+			    CALCULATE (
+			        COUNTROWS ( fact_liquidity ),
+			        fact_liquidity[is_definition_break] = TRUE ()
+			    ) > 0
+			RETURN
+			    IF ( HasBreakInWindow, BLANK (), [YoY Liquidity Impulse % (Local)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 01_Liquidity
+		lineageTag: 84bf9aa5-fb64-5d8e-a994-80b947ac0c9f
+
+	/// Ratio of M2 money stock to Monetary Base (M0_CB).
+	measure 'Money Multiplier (M2 / M0)' =
+			VAR M2Val =
+			    CALCULATE ( [Total Liquidity (USD Bn)], dim_liquidity_tier[tier_code] = "M2" )
+			VAR M0Val =
+			    CALCULATE ( [Total Liquidity (USD Bn)], dim_liquidity_tier[tier_code] = "M0_CB" )
+			RETURN
+			    DIVIDE ( M2Val, M0Val )
+		formatString: 0.00"x"
+		displayFolder: 01_Liquidity
+		lineageTag: 12936a30-dad2-575e-83fa-1850b4c9b870
+
+	/// Ratio of Broad Money (M3) to Narrow Money (M1).
+	measure 'Broad Money Multiplier (M3 / M1)' =
+			VAR M3Val =
+			    CALCULATE ( [Total Liquidity (USD Bn)], dim_liquidity_tier[tier_code] = "M3" )
+			VAR M1Val =
+			    CALCULATE ( [Total Liquidity (USD Bn)], dim_liquidity_tier[tier_code] = "M1" )
+			RETURN
+			    DIVIDE ( M3Val, M1Val )
+		formatString: 0.00"x"
+		displayFolder: 01_Liquidity
+		lineageTag: 6409b3a1-d855-507b-86df-648a16b91b3a
+
+	/// Returns annotation text when a structural definition break is in scope.
+	measure 'Definition Break Note' =
+			CALCULATE (
+			    FIRSTNONBLANK ( fact_liquidity[break_note], 1 ),
+			    fact_liquidity[is_definition_break] = TRUE ()
+			)
+		displayFolder: 01_Liquidity
+		lineageTag: b6d6374c-d88c-5e5b-ab22-1a16a4c24ad0
+
+	/// Latest-date US equity market cap in USD Trillions (1926-Present Ken French).
+	measure 'Sector Market Cap (USD Bn)' =
+			VAR MaxDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        fact_capital_allocation[source_type] = "ken_french_live"
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( MaxDateKey ),
+			        CALCULATE (
+			            SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			            fact_capital_allocation[source_type] = "ken_french_live",
+			            fact_capital_allocation[date_key] = MaxDateKey
+			        )
+			    )
+		formatString: $#,##0,.0"T"
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 75ca006b-c222-52eb-adf1-a7fda1fb9dda
+
+	/// Unified 1800-Present sector Share of the Pie %.
+	measure 'Sector Share of Pie %' =
+			VAR MaxDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" }
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( MaxDateKey ),
+			        CALCULATE (
+			            SUM ( fact_capital_allocation[share_of_pie_pct] ) / 100.0,
+			            fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" },
+			            fact_capital_allocation[date_key] = MaxDateKey
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 1e5d6d32-737a-59c4-af13-cceda789dceb
+
+	/// Consumer Staples equity market share (Buffett Anchor baseline).
+	measure 'Buffett Anchor (Consumer Staples) Share %' =
+			CALCULATE (
+			    [Sector Share of Pie %],
+			    dim_sector[is_buffett_anchor] = TRUE ()
+			)
+		formatString: 0.0%
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 4014be25-c919-565f-801a-4895d48530e3
+
+	/// Liquidity-adjusted valuation ratio (Equity Market Cap / US M2).
+	measure 'Market Cap / M2 Ratio' =
+			VAR MaxDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        fact_capital_allocation[source_type] = "ken_french_live"
+			    )
+			VAR SectorCap =
+			    CALCULATE (
+			        SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			        fact_capital_allocation[source_type] = "ken_french_live",
+			        fact_capital_allocation[date_key] = MaxDateKey
+			    )
+			VAR USM2 =
+			    CALCULATE (
+			        SUM ( fact_liquidity[amount_usd_bn] ),
+			        REMOVEFILTERS ( dim_sector ),
+			        dim_region[region_code] = "US",
+			        dim_liquidity_tier[tier_code] = "M2",
+			        fact_liquidity[date_key] = MaxDateKey
+			    )
+			RETURN
+			    DIVIDE ( SectorCap, USM2 )
+		formatString: 0.00"x"
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 4552222d-3e0d-5bd7-8d60-a7e2319f094f
+
+	/// Sector Market Cap / US M2 rebased to 100 at the start of the active slicer range.
+	measure 'M2-Deflated Growth Index (Base 100)' =
+			VAR BaseDateKey =
+			    CALCULATE (
+			        MIN ( fact_capital_allocation[date_key] ),
+			        ALLSELECTED ( dim_date ),
+			        fact_capital_allocation[source_type] = "ken_french_live",
+			        fact_capital_allocation[m2_deflated_index] > 0
+			    )
+			VAR CurrentRatio = [Market Cap / M2 Ratio]
+			VAR BaseRatio =
+			    CALCULATE (
+			        [Market Cap / M2 Ratio],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date_key] = BaseDateKey
+			    )
+			RETURN
+			    DIVIDE ( CurrentRatio, BaseRatio ) * 100.0
+		formatString: #,##0.0
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 4c8d29b7-7314-575b-9e6f-910878ee3500
+
+	/// CPI-deflated real equity market capitalization index.
+	measure 'Real CPI-Deflated Index (Base 100)' =
+			VAR MaxDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        fact_capital_allocation[source_type] = "ken_french_live"
+			    )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( fact_capital_allocation[real_cpi_deflated_index] ),
+			        fact_capital_allocation[source_type] = "ken_french_live",
+			        fact_capital_allocation[date_key] = MaxDateKey
+			    )
+		formatString: #,##0.0
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 1b5bc18d-28ab-5f56-af61-e57b9228d90f
+
+	/// YoY sector market-cap growth minus YoY US M2 expansion.
+	measure 'Excess Growth Over M2 % (YoY)' =
+			VAR MaxDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        fact_capital_allocation[source_type] = "ken_french_live"
+			    )
+			VAR CurrentDate =
+			    CALCULATE ( MAX ( dim_date[date] ), dim_date[date_key] = MaxDateKey )
+			VAR PriorYearDate =
+			    EOMONTH ( CurrentDate, -12 )
+			VAR CurrCap = [Sector Market Cap (USD Bn)]
+			VAR PrevCap =
+			    CALCULATE (
+			        SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date] = PriorYearDate,
+			        fact_capital_allocation[source_type] = "ken_french_live"
+			    )
+			VAR CapGrowth = DIVIDE ( CurrCap - PrevCap, PrevCap )
+			VAR M2Growth =
+			    CALCULATE (
+			        [YoY Liquidity Impulse % (Local)],
+			        REMOVEFILTERS ( dim_sector ),
+			        dim_region[region_code] = "US",
+			        dim_liquidity_tier[tier_code] = "M2"
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( CapGrowth ) && NOT ISBLANK ( M2Growth ), CapGrowth - M2Growth )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02_Capital_Allocation
+		lineageTag: e9547fb5-6a02-59e2-9efd-546a56b5e6a5
+
+	/// Rolling 10-year standard deviation of Consumer Staples market share.
+	measure 'Staples Anchor Stability (10Y Rolling StdDev)' =
+			VAR AnchorDate = MAX ( dim_date[date] )
+			VAR Rolling10Y =
+			    DATESINPERIOD ( dim_date[date], AnchorDate, -10, YEAR )
+			VAR MonthlyShares =
+			    ADDCOLUMNS (
+			        SUMMARIZE (
+			            CALCULATETABLE (
+			                fact_capital_allocation,
+			                Rolling10Y,
+			                fact_capital_allocation[source_type] = "ken_french_live",
+			                dim_sector[is_buffett_anchor] = TRUE ()
+			            ),
+			            dim_date[date_key]
+			        ),
+			        "@StaplesShare",
+			            CALCULATE (
+			                SUM ( fact_capital_allocation[share_of_pie_pct] ) / 100.0,
+			                fact_capital_allocation[source_type] = "ken_french_live",
+			                dim_sector[is_buffett_anchor] = TRUE ()
+			            )
+			    )
+			RETURN
+			    IF ( COUNTROWS ( MonthlyShares ) >= 24, STDEVX.P ( MonthlyShares, [@StaplesShare] ), BLANK () )
+		formatString: 0.00%
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 158800b0-0650-57f4-9012-05d36477965a
+
+	/// World Bank regional domestic equity market capitalization in USD Trillions on common AsOfDate.
+	measure 'Regional Equity Market Cap (USD Bn)' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        fact_capital_allocation[source_type] IN { "worldbank_regional_mcap", "worldbank_ez_member_sum" }
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( AsOfDateKey ),
+			        SUMX (
+			            VALUES ( dim_region[region_code] ),
+			            CALCULATE (
+			                SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			                fact_capital_allocation[source_type] IN { "worldbank_regional_mcap", "worldbank_ez_member_sum" },
+			                fact_capital_allocation[date_key] = AsOfDateKey
+			            )
+			        )
+			    )
+		formatString: $#,##0,.0"T"
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 29071364-b73b-5bf5-b0dc-3b45f084e546
+
+	/// Region's percentage share of global tracked equity market capitalization on common AsOfDate.
+	measure 'Share of Global Equity Capital %' =
+			VAR AsOfDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        REMOVEFILTERS ( dim_region ),
+			        fact_capital_allocation[source_type] IN { "worldbank_regional_mcap", "worldbank_ez_member_sum" }
+			    )
+			VAR RegionMcap =
+			    SUMX (
+			        VALUES ( dim_region[region_code] ),
+			        CALCULATE (
+			            SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			            fact_capital_allocation[source_type] IN { "worldbank_regional_mcap", "worldbank_ez_member_sum" },
+			            fact_capital_allocation[date_key] = AsOfDateKey
+			        )
+			    )
+			VAR GlobalMcap =
+			    CALCULATE (
+			        SUM ( fact_capital_allocation[market_cap_usd_bn] ),
+			        REMOVEFILTERS ( dim_region ),
+			        fact_capital_allocation[source_type] IN { "worldbank_regional_mcap", "worldbank_ez_member_sum" },
+			        fact_capital_allocation[date_key] = AsOfDateKey
+			    )
+			RETURN
+			    DIVIDE ( RegionMcap, GlobalMcap )
+		formatString: 0.0%
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 20f1b3b7-24ca-5442-a96b-cb7685f1a798
+
+	/// Global Equity Share minus Global M3 Liquidity Share in basis points.
+	measure 'Equity vs Liquidity Share Gap (bps)' =
+			VAR EqShare = [Share of Global Equity Capital %]
+			VAR LiqShare = [Global Broad Money Share %]
+			RETURN
+			    IF ( NOT ISBLANK ( EqShare ) && NOT ISBLANK ( LiqShare ), ( EqShare - LiqShare ) * 10000 )
+		formatString: +#,##0" bps";-#,##0" bps";0" bps"
+		displayFolder: 02_Capital_Allocation
+		lineageTag: 3d41b495-b018-5e8d-ad07-c3954d037afe
+
+	/// Sector Share of Pie % at the start of the active slicer date range.
+	measure 'Dynamic Regime Start Share %' =
+			VAR StartDateKey =
+			    CALCULATE (
+			        MIN ( fact_capital_allocation[date_key] ),
+			        ALLSELECTED ( dim_date ),
+			        fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" }
+			    )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_capital_allocation[share_of_pie_pct] ) / 100.0,
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date_key] = StartDateKey,
+			        fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" }
+			    )
+		formatString: 0.00%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 83b6fc91-764d-5c3b-b9d9-d4f8a8b17bff
+
+	/// Sector Share of Pie % at the end of the active slicer date range.
+	measure 'Dynamic Regime End Share %' =
+			VAR EndDateKey =
+			    CALCULATE (
+			        MAX ( fact_capital_allocation[date_key] ),
+			        ALLSELECTED ( dim_date ),
+			        fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" }
+			    )
+			RETURN
+			    CALCULATE (
+			        SUM ( fact_capital_allocation[share_of_pie_pct] ) / 100.0,
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date_key] = EndDateKey,
+			        fact_capital_allocation[source_type] IN { "historical_benchmark", "ken_french_live" }
+			    )
+		formatString: 0.00%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: ea975569-ed25-5546-848b-474899373d9c
+
+	/// Change in Share of Pie (bps) across any user-selected date range or regime.
+	measure 'Dynamic Regime Delta (bps)' =
+			VAR StartShare = [Dynamic Regime Start Share %]
+			VAR EndShare = [Dynamic Regime End Share %]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( StartShare ) && NOT ISBLANK ( EndShare ),
+			        ( EndShare - StartShare ) * 10000
+			    )
+		formatString: +#,##0" bps";-#,##0" bps";0" bps"
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 30c38123-354b-583d-94df-0bf8b423adce
+
+	/// Macro sector Share of Pie % at the start of the selected regime.
+	measure 'Cantillon Start Share %' =
+			AVERAGE ( fact_cantillon_attribution[start_share_pct] ) / 100.0
+		formatString: 0.0%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: dd61b728-f018-5426-abf3-95594ef440e8
+
+	/// Macro sector Share of Pie % at the end of the selected regime.
+	measure 'Cantillon End Share %' =
+			AVERAGE ( fact_cantillon_attribution[end_share_pct] ) / 100.0
+		formatString: 0.0%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 2f3253db-baa2-5311-b90b-cfd94a2e7789
+
+	/// Pre-aggregated regime Share of Pie delta in basis points.
+	measure 'Cantillon Share Delta (bps)' =
+			SUM ( fact_cantillon_attribution[delta_share_bps] )
+		formatString: +#,##0" bps";-#,##0" bps";0" bps"
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 14cc986f-c91e-5b4c-89de-1c4b02455b83
+
+	/// Conditional hex color: emerald (#059669) for positive share gains, coral (#DC2626) for share losses.
+	measure 'Cantillon Bar Color' =
+			IF ( [Cantillon Share Delta (bps)] >= 0, "#059669", "#DC2626" )
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 5c22cab5-42c4-5d28-8460-1a9ef651ea43
+
+	/// Cumulative sector market-cap growth during the selected regime.
+	measure 'Cantillon Sector Growth %' =
+			AVERAGE ( fact_cantillon_attribution[sector_cap_growth_pct] ) / 100.0
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 881ccc10-533f-50bd-9c7c-974f93d14a94
+
+	/// Cumulative regional M2 expansion during the selected regime.
+	measure 'Cantillon M2 Growth %' =
+			AVERAGE ( fact_cantillon_attribution[regional_m2_growth_pct] ) / 100.0
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: b456af51-3b88-59d5-b7c5-4ab9f14e1ba2
+
+	/// Sector market-cap growth minus M2 expansion during the selected regime.
+	measure 'Cantillon Excess Over M2 %' =
+			AVERAGE ( fact_cantillon_attribution[excess_over_m2_pct] ) / 100.0
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 1b9e02d1-63a2-56d0-8312-95671698aeca
+
+	/// 36-month rolling OLS liquidity sensitivity of sector YoY growth to M2 YoY growth.
+	measure 'Rolling Liquidity Beta (36M)' =
+			AVERAGE ( fact_cantillon_attribution[rolling_liquidity_beta] )
+		formatString: 0.00"x"
+		displayFolder: 03_Cantillon_Analytics
+		lineageTag: 36b15ad8-a159-5611-9f75-5d92770f9d26
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 38ea1f57-f6eb-57ed-b4b4-a641c47de861
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				EmptyMeasureTable = #table(type table [Placeholder = text], {})
+			in
+				EmptyMeasureTable
+
+	annotation PBI_ResultType = Table

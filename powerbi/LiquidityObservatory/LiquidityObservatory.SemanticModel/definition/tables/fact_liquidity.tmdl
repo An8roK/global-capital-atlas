@@ -1,0 +1,111 @@
+table fact_liquidity
+	lineageTag: 72e445a5-1086-5d04-b18f-e3194753ed98
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 13a95837-2718-57ae-8d8c-bfb8b337bfd3
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		lineageTag: 0cfde093-8f7d-5579-9787-8613a0bc1a02
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column tier_code
+		dataType: string
+		lineageTag: c6e28d98-38d0-53dc-9511-a7c1b40c292b
+		summarizeBy: none
+		sourceColumn: tier_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_local_bn
+		dataType: double
+		lineageTag: 2f2ff97a-1c6a-501e-acc5-defa8d893bfa
+		summarizeBy: sum
+		sourceColumn: amount_local_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_usd_bn
+		dataType: double
+		lineageTag: befae2bd-b6d6-5161-9800-c98e30400299
+		summarizeBy: sum
+		sourceColumn: amount_usd_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column yoy_growth_pct
+		dataType: double
+		lineageTag: 5e6c7286-2688-5fde-a212-88aaa98100fb
+		summarizeBy: average
+		sourceColumn: yoy_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_global_tier_pct
+		dataType: double
+		lineageTag: 6d493345-e892-51f3-8913-916af142a446
+		summarizeBy: sum
+		sourceColumn: share_of_global_tier_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_definition_break
+		dataType: boolean
+		lineageTag: c5b60618-4464-5e6c-a8d7-90d7195c3483
+		summarizeBy: none
+		sourceColumn: is_definition_break
+
+		annotation SummarizationSetBy = Automatic
+
+	column break_note
+		dataType: string
+		lineageTag: b8539ea2-4970-5ac1-a128-a5d5e72c936e
+		summarizeBy: none
+		sourceColumn: break_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_carried_forward
+		dataType: boolean
+		lineageTag: 5169a149-0f97-5611-a943-70bcc90a7d15
+		summarizeBy: none
+		sourceColumn: is_carried_forward
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_series_id
+		dataType: string
+		lineageTag: d023b372-f1a6-5ecf-ae53-862deb2da557
+		summarizeBy: none
+		sourceColumn: source_series_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_liquidity = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "fact_liquidity.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "fact_liquidity.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", Int64.Type}, {"region_code", type text}, {"tier_code", type text}, {"amount_local_bn", type number}, {"amount_usd_bn", type number}, {"yoy_growth_pct", type number}, {"share_of_global_tier_pct", type number}, {"is_definition_break", type logical}, {"break_note", type text}, {"is_carried_forward", type logical}, {"source_series_id", type text}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,113 @@
+year,region_code,raw_industry_code,raw_industry_name,macro_sector,share_of_pie_pct,source_citation
+1800,US,HIST_FIN,Banks & Marine Insurance,Financials,64.0,Sylla & Wright (2013) early US corporate charter market weights
+1800,US,HIST_TRANS,Canals Turnpikes & Bridges,Industrials & Transport,22.0,Sylla & Wright (2013) early US corporate charter market weights
+1800,US,HIST_STAP,Food Brewing & Provisions,Consumer Staples,8.0,Historical economic benchmark (staples & merchant provisions)
+1800,US,HIST_ENER,Mining Salt & Timber,Energy & Materials,4.0,Historical economic benchmark (early extractive charters)
+1800,US,HIST_DISC,Textiles & Early Manufacturing,Consumer Discretionary & Other,2.0,Historical economic benchmark (early manufacturing)
+1810,US,HIST_FIN,Banks & Marine Insurance,Financials,60.0,Sylla & Wright (2013) early US corporate charter market weights
+1810,US,HIST_TRANS,Canals Turnpikes & Shipping,Industrials & Transport,24.0,Sylla & Wright (2013) early US corporate charter market weights
+1810,US,HIST_STAP,Food Brewing & Provisions,Consumer Staples,8.5,Historical economic benchmark
+1810,US,HIST_ENER,Mining Coal & Iron,Energy & Materials,4.5,Historical economic benchmark
+1810,US,HIST_DISC,Textiles & Manufacturing,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1820,US,HIST_FIN,Banks & Insurance,Financials,54.0,Sylla & Wright (2013) early US equity composition
+1820,US,HIST_TRANS,Canals Turnpikes & Steamboats,Industrials & Transport,27.0,Sylla & Wright (2013) early US equity composition
+1820,US,HIST_STAP,Food Brewing & Tobacco,Consumer Staples,9.0,Historical economic benchmark
+1820,US,HIST_ENER,Coal Iron & Mining,Energy & Materials,5.5,Historical economic benchmark
+1820,US,HIST_UTIL,Early Gas & Water Works,Utilities & Telecom,1.5,Historical economic benchmark
+1820,US,HIST_DISC,Textiles & Dry Goods,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1830,US,HIST_FIN,Banks & Insurance,Financials,46.0,Sylla & Wright (2013) early US equity composition
+1830,US,HIST_TRANS,Canals & Early Railroads,Industrials & Transport,34.0,Sylla & Wright (2013) early US equity composition
+1830,US,HIST_STAP,Food Brewing & Tobacco,Consumer Staples,9.0,Historical economic benchmark
+1830,US,HIST_ENER,Coal Iron & Mining,Energy & Materials,6.0,Historical economic benchmark
+1830,US,HIST_UTIL,Gas & Water Utilities,Utilities & Telecom,2.0,Historical economic benchmark
+1830,US,HIST_DISC,Textiles & Apparel,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1840,US,HIST_FIN,Banks & Insurance,Financials,36.0,Sylla & Wright / Cowles Commission precursor estimates
+1840,US,HIST_TRANS,Railroads & Canals,Industrials & Transport,43.0,Sylla & Wright / Cowles Commission precursor estimates
+1840,US,HIST_STAP,Food Brewing & Tobacco,Consumer Staples,9.5,Historical economic benchmark
+1840,US,HIST_ENER,Coal Iron & Mining,Energy & Materials,6.5,Historical economic benchmark
+1840,US,HIST_UTIL,Gas Water & Telegraph,Utilities & Telecom,2.0,Historical economic benchmark
+1840,US,HIST_DISC,Textiles & Manufacturing,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1850,US,HIST_TRANS,Railroads & Transport,Industrials & Transport,52.0,Goetzmann Ibbotson & Peng (2001) NYSE capitalization estimates
+1850,US,HIST_FIN,Banks & Insurance,Financials,26.0,Goetzmann Ibbotson & Peng (2001) NYSE capitalization estimates
+1850,US,HIST_STAP,Food Tobacco & Household,Consumer Staples,9.5,Historical economic benchmark
+1850,US,HIST_ENER,Coal Iron & Copper Mining,Energy & Materials,7.0,Historical economic benchmark
+1850,US,HIST_UTIL,Gas & Telegraph,Utilities & Telecom,2.5,Historical economic benchmark
+1850,US,HIST_DISC,Textiles & Consumer Goods,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1860,US,HIST_TRANS,Railroads & Transport,Industrials & Transport,58.0,Goetzmann Ibbotson & Peng (2001) NYSE capitalization estimates
+1860,US,HIST_FIN,Banks & Insurance,Financials,19.0,Goetzmann Ibbotson & Peng (2001) NYSE capitalization estimates
+1860,US,HIST_STAP,Food Tobacco & Brewing,Consumer Staples,9.5,Historical economic benchmark
+1860,US,HIST_ENER,Coal Iron & Early Oil,Energy & Materials,7.5,Historical economic benchmark
+1860,US,HIST_UTIL,Telegraph & Gas Utilities,Utilities & Telecom,3.0,Historical economic benchmark
+1860,US,HIST_DISC,Textiles & Retail,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1870,US,HIST_TRANS,Railroads & Transport,Industrials & Transport,62.0,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1870,US,HIST_FIN,Banks & Insurance,Financials,14.0,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1870,US,HIST_STAP,Food Tobacco & Household,Consumer Staples,9.5,Historical economic benchmark
+1870,US,HIST_ENER,Coal Steel & Petroleum,Energy & Materials,8.0,Historical economic benchmark
+1870,US,HIST_UTIL,Telegraph & Utilities,Utilities & Telecom,3.5,Historical economic benchmark
+1870,US,HIST_DISC,Textiles & General Retail,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1880,US,HIST_TRANS,Railroads & Transport,Industrials & Transport,64.0,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1880,US,HIST_FIN,Banks & Insurance,Financials,11.0,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1880,US,HIST_STAP,Food Tobacco & Brewing,Consumer Staples,9.5,Historical economic benchmark
+1880,US,HIST_ENER,Oil Steel & Coal,Energy & Materials,8.5,Historical economic benchmark
+1880,US,HIST_UTIL,Telegraph Telephone & Utilities,Utilities & Telecom,4.0,Historical economic benchmark
+1880,US,HIST_DISC,Textiles & Dry Goods,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1890,US,HIST_TRANS,Railroads & Industrials,Industrials & Transport,63.5,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1890,US,HIST_FIN,Banks & Insurance,Financials,9.0,Cowles Commission / Dimson-Marsh-Staunton historical anchor
+1890,US,HIST_STAP,Food Tobacco & Brewing,Consumer Staples,10.0,Historical economic benchmark
+1890,US,HIST_ENER,Oil Steel Mining & Chemicals,Energy & Materials,9.5,Historical economic benchmark
+1890,US,HIST_UTIL,Utilities & Telegraph/Telephone,Utilities & Telecom,5.0,Historical economic benchmark
+1890,US,HIST_DISC,Textiles Retail & Other,Consumer Discretionary & Other,3.0,Historical economic benchmark
+1900,US,HIST_TRANS,Railroads & Heavy Industrials,Industrials & Transport,63.0,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1900,US,HIST_FIN,Banks & Insurance,Financials,7.0,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1900,US,HIST_STAP,Food Tobacco & Beverages,Consumer Staples,10.0,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1900,US,HIST_ENER,Steel Oil Coal & Mining,Energy & Materials,10.5,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1900,US,HIST_UTIL,Telegraph Telephone & Utilities,Utilities & Telecom,5.5,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1900,US,HIST_HLTH,Early Pharmaceuticals & Medical,Healthcare,0.5,Historical economic benchmark
+1900,US,HIST_DISC,Textiles Retail & Other,Consumer Discretionary & Other,3.5,Dimson Marsh & Staunton (DMS) 1900 US equity sector weights
+1910,US,HIST_TRANS,Railroads Autos & Machinery,Industrials & Transport,53.0,Cowles Commission / DMS interpolated US sector weights
+1910,US,HIST_FIN,Banks & Insurance,Financials,8.0,Cowles Commission / DMS interpolated US sector weights
+1910,US,HIST_STAP,Food Tobacco & Household,Consumer Staples,11.0,Cowles Commission / DMS interpolated US sector weights
+1910,US,HIST_ENER,Steel Oil Mining & Chemicals,Energy & Materials,15.5,Cowles Commission / DMS interpolated US sector weights
+1910,US,HIST_UTIL,Utilities & Telecom (AT&T),Utilities & Telecom,7.5,Cowles Commission / DMS interpolated US sector weights
+1910,US,HIST_HLTH,Pharmaceuticals & Healthcare,Healthcare,1.0,Historical economic benchmark
+1910,US,HIST_DISC,Retail Textiles & Consumer,Consumer Discretionary & Other,4.0,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_TRANS,Railroads Autos & Industrials,Industrials & Transport,41.0,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_FIN,Banks & Insurance,Financials,9.5,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_STAP,Food Tobacco & Household,Consumer Staples,12.0,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_ENER,Oil Steel Chemicals & Mining,Energy & Materials,20.5,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_UTIL,Electric Utilities & Telecom,Utilities & Telecom,9.5,Cowles Commission / DMS interpolated US sector weights
+1920,US,HIST_HLTH,Pharmaceuticals & Healthcare,Healthcare,1.5,Historical economic benchmark
+1920,US,HIST_TECH,Early Business Machines & Electronics,Technology & Software,1.0,Historical economic benchmark (CTR/IBM & radio electronics)
+1920,US,HIST_DISC,Retail Apparel & Consumer,Consumer Discretionary & Other,5.0,Cowles Commission / DMS interpolated US sector weights
+1925,US,HIST_TRANS,Railroads Autos & Industrials,Industrials & Transport,34.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_FIN,Banks & Insurance,Financials,10.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_STAP,Food Tobacco Beverages & Household,Consumer Staples,12.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_ENER,Oil Steel Chemicals & Mining,Energy & Materials,21.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_UTIL,Electric Utilities & Telecom,Utilities & Telecom,12.0,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_HLTH,Pharmaceuticals & Healthcare,Healthcare,2.0,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_TECH,Business Machines & Electronics,Technology & Software,1.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1925,US,HIST_DISC,Retail Apparel & Entertainment,Consumer Discretionary & Other,5.5,Cowles Commission pre-CRSP bridge to 1926 Ken French
+1800,UK,HIST_FIN,Bank of England & Merchant Banks,Financials,56.0,London Stock Exchange historical benchmark (Michie / DMS)
+1800,UK,HIST_TRANS,Canals Docks & East India Shipping,Industrials & Transport,28.0,London Stock Exchange historical benchmark (Michie / DMS)
+1800,UK,HIST_STAP,Brewing Distilling & Provisions,Consumer Staples,10.0,London Stock Exchange historical benchmark
+1800,UK,HIST_ENER,Coal Iron & Tin Mining,Energy & Materials,4.0,London Stock Exchange historical benchmark
+1800,UK,HIST_DISC,Textiles & Colonial Trade,Consumer Discretionary & Other,2.0,London Stock Exchange historical benchmark
+1850,UK,HIST_TRANS,British & Imperial Railways,Industrials & Transport,54.0,London Stock Exchange railway mania era benchmark
+1850,UK,HIST_FIN,Banks & Marine Insurance,Financials,22.0,London Stock Exchange historical benchmark
+1850,UK,HIST_STAP,Brewing Food & Tobacco,Consumer Staples,10.5,London Stock Exchange historical benchmark
+1850,UK,HIST_ENER,Coal Iron & Overseas Mining,Energy & Materials,8.0,London Stock Exchange historical benchmark
+1850,UK,HIST_UTIL,Gas Water & Telegraph,Utilities & Telecom,2.5,London Stock Exchange historical benchmark
+1850,UK,HIST_DISC,Textiles & General Trade,Consumer Discretionary & Other,3.0,London Stock Exchange historical benchmark
+1900,UK,HIST_TRANS,Railroads & Shipping,Industrials & Transport,50.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1900,UK,HIST_FIN,Banks & Insurance,Financials,16.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1900,UK,HIST_STAP,Brewing Food & Tobacco,Consumer Staples,12.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1900,UK,HIST_ENER,Mining Coal & Iron/Steel,Energy & Materials,11.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1900,UK,HIST_UTIL,Telegraph & Utilities,Utilities & Telecom,4.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1900,UK,HIST_DISC,Textiles Retail & Other,Consumer Discretionary & Other,4.5,Dimson Marsh & Staunton (DMS) 1900 UK equity sector weights
+1925,UK,HIST_TRANS,Railroads Shipping & Engineering,Industrials & Transport,34.0,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_FIN,Banks & Insurance,Financials,20.0,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_STAP,Food Brewing Tobacco & Household,Consumer Staples,16.0,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_ENER,Oil Mining Coal & Chemicals,Energy & Materials,16.5,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_UTIL,Utilities & Communications,Utilities & Telecom,6.5,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_HLTH,Pharmaceuticals & Healthcare,Healthcare,1.5,Dimson Marsh & Staunton (DMS) UK interwar benchmark
+1925,UK,HIST_DISC,Textiles Retail & Consumer,Consumer Discretionary & Other,5.5,Dimson Marsh & Staunton (DMS) UK interwar benchmark

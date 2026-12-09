@@ -1,0 +1,59 @@
+sector_id,raw_industry_code,raw_industry_name,macro_sector,is_buffett_anchor,emergence_era,macro_sector_sort
+KF49_FOOD,Food,Food Products,Consumer Staples,true,Pre-1900 Foundational,1
+KF49_SODA,Soda,Candy & Soda,Consumer Staples,true,Pre-1900 Foundational,1
+KF49_BEER,Beer,Beer & Liquor,Consumer Staples,true,Pre-1900 Foundational,1
+KF49_SMOKE,Smoke,Tobacco Products,Consumer Staples,true,Pre-1900 Foundational,1
+KF49_HSHLD,Hshld,Consumer Goods / Household,Consumer Staples,true,Pre-1900 Foundational,1
+KF49_SOFTW,Softw,Computer Software,Technology & Software,false,Post-1970 Digital Era,8
+KF49_CHIPS,Chips,Electronic Equipment / Semiconductors,Technology & Software,false,Post-1970 Digital Era,8
+KF49_HARDW,Hardw,Computers / Hardware,Technology & Software,false,Post-1970 Digital Era,8
+KF49_LABEQ,LabEq,Measuring and Control Equipment,Technology & Software,false,Post-1970 Digital Era,8
+KF49_BANKS,Banks,Banking,Financials,false,Pre-1900 Foundational,6
+KF49_INSUR,Insur,Insurance,Financials,false,Pre-1900 Foundational,6
+KF49_FIN,Fin,Trading & Financial Services,Financials,false,Pre-1900 Foundational,6
+KF49_RLEST,RlEst,Real Estate,Financials,false,Pre-1900 Foundational,6
+KF49_TRANS,Trans,Transportation,Industrials & Transport,false,19th Century Industrial,5
+KF49_MACH,Mach,Machinery,Industrials & Transport,false,19th Century Industrial,5
+KF49_AERO,Aero,Aircraft / Aerospace,Industrials & Transport,false,19th Century Industrial,5
+KF49_AUTOS,Autos,Automobiles and Trucks,Industrials & Transport,false,19th Century Industrial,5
+KF49_CNSTR,Cnstr,Construction,Industrials & Transport,false,19th Century Industrial,5
+KF49_BLDMT,BldMt,Construction Materials,Industrials & Transport,false,19th Century Industrial,5
+KF49_SHIPS,Ships,Shipbuilding & Railroad Equipment,Industrials & Transport,false,19th Century Industrial,5
+KF49_ELCEQ,ElcEq,Electrical Equipment,Industrials & Transport,false,19th Century Industrial,5
+KF49_FABPR,FabPr,Fabricated Products,Industrials & Transport,false,19th Century Industrial,5
+KF49_BOXES,Boxes,Shipping Containers,Industrials & Transport,false,19th Century Industrial,5
+KF49_PAPER,Paper,Business Supplies / Paper,Industrials & Transport,false,19th Century Industrial,5
+KF49_RUBBR,Rubbr,Rubber and Plastic Products,Industrials & Transport,false,19th Century Industrial,5
+KF49_BUSSV,BusSv,Business Services,Industrials & Transport,false,19th Century Industrial,5
+KF49_OIL,Oil,Petroleum and Natural Gas,Energy & Materials,false,19th Century Industrial,4
+KF49_COAL,Coal,Coal,Energy & Materials,false,19th Century Industrial,4
+KF49_MINES,Mines,Non-Metallic and Industrial Metal Mining,Energy & Materials,false,19th Century Industrial,4
+KF49_GOLD,Gold,Precious Metals,Energy & Materials,false,19th Century Industrial,4
+KF49_STEEL,Steel,Steel Works Etc,Energy & Materials,false,19th Century Industrial,4
+KF49_CHEMS,Chems,Chemicals,Energy & Materials,false,19th Century Industrial,4
+KF49_AGRIC,Agric,Agriculture,Energy & Materials,false,19th Century Industrial,4
+KF49_DRUGS,Drugs,Pharmaceutical Products,Healthcare,false,Mid-20th Century Modern,2
+KF49_MEDEQ,MedEq,Medical Equipment,Healthcare,false,Mid-20th Century Modern,2
+KF49_HLTH,Hlth,Healthcare Services,Healthcare,false,Mid-20th Century Modern,2
+KF49_UTIL,Util,Utilities,Utilities & Telecom,false,Early-20th Century Infrastructure,3
+KF49_TELCM,Telcm,Communication / Telecom,Utilities & Telecom,false,Early-20th Century Infrastructure,3
+KF49_TOYS,Toys,Recreation / Toys,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_FUN,Fun,Entertainment,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_BOOKS,Books,Printing and Publishing,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_CLTHS,Clths,Apparel,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_TXTLS,Txtls,Textiles,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_RTAIL,Rtail,Retail,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_WHLSL,Whlsl,Wholesale,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_MEALS,Meals,"Restaurants, Hotels, Motels",Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_PERSV,PerSv,Personal Services,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_GUNS,Guns,Defense,Consumer Discretionary & Other,false,20th Century Consumer,7
+KF49_OTHER,Other,Almost Nothing / Other,Consumer Discretionary & Other,false,20th Century Consumer,7
+HIST_DISC,HIST_DISC,Textiles & Early Manufacturing,Consumer Discretionary & Other,false,Pre-1926 Historical Benchmark,7
+HIST_ENER,HIST_ENER,Mining Salt & Timber,Energy & Materials,false,Pre-1926 Historical Benchmark,4
+HIST_FIN,HIST_FIN,Banks & Marine Insurance,Financials,false,Pre-1926 Historical Benchmark,6
+HIST_HLTH,HIST_HLTH,Early Pharmaceuticals & Medical,Healthcare,false,Pre-1926 Historical Benchmark,2
+HIST_STAP,HIST_STAP,Food Brewing & Provisions,Consumer Staples,true,Pre-1926 Historical Benchmark,1
+HIST_TECH,HIST_TECH,Early Business Machines & Electronics,Technology & Software,false,Pre-1926 Historical Benchmark,8
+HIST_TRANS,HIST_TRANS,Canals Turnpikes & Bridges,Industrials & Transport,false,Pre-1926 Historical Benchmark,5
+HIST_UTIL,HIST_UTIL,Early Gas & Water Works,Utilities & Telecom,false,Pre-1926 Historical Benchmark,3
+REGIONAL_TOTAL,TOTAL_MKT,All Listed Domestic Equities,Total Regional Equity,false,1975-Present Regional Aggregate,9

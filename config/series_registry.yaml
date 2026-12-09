@@ -1,0 +1,358 @@
+# Single source of truth for external data series, FX conventions, and sector rollups.
+# All unit multipliers convert raw reported values into Billions of Local Currency (or USD for US).
+
+regions:
+  US:
+    region_name: United States
+    currency_code: USD
+    economic_bloc: DM
+    worldbank_iso3: USA
+    fx:
+      series_id: null
+      quote_direction: identity # USD to USD = 1.0
+  EZ:
+    region_name: Euro Area
+    currency_code: EUR
+    economic_bloc: DM
+    worldbank_iso3: EMU
+    fx:
+      series_id: EXUSEU
+      quote_direction: usd_per_foreign # U.S. Dollars to One Euro => usd = local * rate
+  JP:
+    region_name: Japan
+    currency_code: JPY
+    economic_bloc: DM
+    worldbank_iso3: JPN
+    fx:
+      series_id: EXJPUS
+      quote_direction: foreign_per_usd # Japanese Yen to One U.S. Dollar => usd = local / rate
+  CN:
+    region_name: China
+    currency_code: CNY
+    economic_bloc: EM
+    worldbank_iso3: CHN
+    fx:
+      series_id: EXCHUS
+      quote_direction: foreign_per_usd # Chinese Yuan to One U.S. Dollar => usd = local / rate
+  UK:
+    region_name: United Kingdom
+    currency_code: GBP
+    economic_bloc: DM
+    worldbank_iso3: GBR
+    fx:
+      series_id: EXUSUK
+      quote_direction: usd_per_foreign # U.S. Dollars to One U.K. Pound => usd = local * rate
+  IN:
+    region_name: India
+    currency_code: INR
+    economic_bloc: EM
+    worldbank_iso3: IND
+    fx:
+      series_id: EXINUS
+      quote_direction: foreign_per_usd # Indian Rupees to One U.S. Dollar => usd = local / rate
+
+liquidity_tiers:
+  M0_CB:
+    tier_name: Monetary Base / Central Bank Assets
+    sort_order: 1
+    description: High-powered central bank money (monetary base or central bank total balance sheet assets).
+  M1:
+    tier_name: M1 Narrow Money
+    sort_order: 2
+    description: Currency in circulation plus overnight/demand deposits (includes US savings deposits after May 2020 Reg D change).
+  M2:
+    tier_name: M2 Intermediate Money
+    sort_order: 3
+    description: M1 plus retail savings, small time deposits, and retail money market funds.
+  M3:
+    tier_name: M3 / Broad Money
+    sort_order: 4
+    description: Broadest monetary aggregate including institutional money funds, repos, and large time deposits (OECD M3 supplemented by World Bank Broad Money).
+
+# Primary FRED liquidity series. Unit multipliers are verified against FRED metadata.
+fred_liquidity_series:
+  # United States
+  - series_id: BOGMBASE
+    region_code: US
+    tier_code: M0_CB
+    role: primary
+    raw_units: Billions of Dollars
+    unit_to_billions: 1.0
+    frequency: monthly
+    notes: US Monetary Base (Total), continuous back to 1959 (FRED reports BOGMBASE in Billions of USD).
+  - series_id: WALCL
+    region_code: US
+    tier_code: M0_CB
+    role: auxiliary
+    raw_units: Millions of Dollars
+    unit_to_billions: 0.001
+    frequency: weekly
+    notes: Federal Reserve Total Assets (retained in raw cache & auxiliary staging for balance sheet comparisons).
+  - series_id: M1SL
+    region_code: US
+    tier_code: M1
+    role: primary
+    raw_units: Billions of Dollars
+    unit_to_billions: 1.0
+    frequency: monthly
+    notes: US M1 Money Stock (Seasonally Adjusted). Structural definition break in May 2020.
+  - series_id: M2SL
+    region_code: US
+    tier_code: M2
+    role: primary
+    raw_units: Billions of Dollars
+    unit_to_billions: 1.0
+    frequency: monthly
+    notes: US M2 Money Stock (Seasonally Adjusted).
+  - series_id: MABMM301USM189S
+    region_code: US
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (USD)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for the United States (Seasonally Adjusted).
+
+  # Euro Area
+  - series_id: ECBASSETSW
+    region_code: EZ
+    tier_code: M0_CB
+    role: primary
+    raw_units: Millions of Euros
+    unit_to_billions: 0.001
+    frequency: weekly
+    notes: Eurosystem / ECB Total Assets.
+  - series_id: MANMM101EZM189S
+    region_code: EZ
+    tier_code: M1
+    role: primary
+    raw_units: National Currency (EUR)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M1 for the Euro Area (19 Countries).
+  - series_id: MABMM301EZM189S
+    region_code: EZ
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (EUR)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for the Euro Area (19 Countries).
+
+  # Japan
+  - series_id: JPNASSETS
+    region_code: JP
+    tier_code: M0_CB
+    role: primary
+    raw_units: 100 Million Yen
+    unit_to_billions: 0.1
+    frequency: monthly
+    notes: Bank of Japan Total Assets (reported in 100 Million JPY = 0.1 Billion JPY).
+  - series_id: MANMM101JPM189S
+    region_code: JP
+    tier_code: M1
+    role: primary
+    raw_units: National Currency (JPY)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M1 for Japan.
+  - series_id: MABMM301JPM189S
+    region_code: JP
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (JPY)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for Japan.
+
+  # China (OECD M1/M3 supplemented by World Bank Broad Money; never discontinued MYAGM*)
+  - series_id: MANMM101CNM189S
+    region_code: CN
+    tier_code: M1
+    role: primary
+    raw_units: National Currency (CNY)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M1 for China.
+  - series_id: MABMM301CNM189S
+    region_code: CN
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (CNY)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for China.
+
+  # United Kingdom
+  - series_id: MANMM101GBM189S
+    region_code: UK
+    tier_code: M1
+    role: primary
+    raw_units: National Currency (GBP)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M1 for the United Kingdom.
+  - series_id: MABMM301GBM189S
+    region_code: UK
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (GBP)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for the United Kingdom.
+
+  # India
+  - series_id: MANMM101INM189S
+    region_code: IN
+    tier_code: M1
+    role: primary
+    raw_units: National Currency (INR)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M1 for India.
+  - series_id: MABMM301INM189S
+    region_code: IN
+    tier_code: M3
+    role: primary
+    raw_units: National Currency (INR)
+    unit_to_billions: 0.000000001
+    frequency: monthly
+    notes: OECD M3 for India.
+
+fred_macro_series:
+  - series_id: CPIAUCSL
+    name: US Consumer Price Index (All Urban Consumers, SA)
+    frequency: monthly
+  - series_id: FEDFUNDS
+    name: Effective Federal Funds Rate
+    frequency: monthly
+
+# Known structural breaks to flag explicitly in fact_liquidity
+definition_breaks:
+  - series_id: M1SL
+    region_code: US
+    tier_code: M1
+    start_date: "2020-05-01"
+    end_date: "2020-05-31"
+    note: "May 2020 Fed Reg D reclassification added savings deposits to M1, creating a structural jump."
+
+worldbank:
+  base_url: https://api.worldbank.org/v2
+  indicators:
+    broad_money_lcu:
+      code: FM.LBL.BMNY.CN
+      name: Broad money (current LCU)
+      unit_to_billions: 0.000000001
+    broad_money_pct_gdp:
+      code: FM.LBL.BMNY.GD.ZS
+      name: Broad money (% of GDP)
+      unit_to_billions: 1.0
+    equity_market_cap_usd:
+      code: CM.MKT.LCAP.CD
+      name: Market capitalization of listed domestic companies (current US$)
+      unit_to_billions: 0.000000001
+    official_fx_lcu_per_usd:
+      code: PA.NUS.FCRF
+      name: Official exchange rate (LCU per US$, period average)
+      unit_to_billions: 1.0
+  # Note: World Bank reports Euro Area (EMU) aggregate plus major member states.
+  # If EMU equity market cap is sparse in recent years, regional_equity.py can aggregate
+  # core Eurozone member states cleanly as a documented fallback.
+  eurozone_member_iso3:
+    - DEU
+    - FRA
+    - NLD
+    - ESP
+    - ITA
+    - BEL
+    - FIN
+    - IRL
+    - AUT
+    - PRT
+
+ken_french:
+  portfolios_49_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip
+  portfolios_12_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_CSV.zip
+  # Canonical 8-bucket macro sector rollup covering all 49 Ken French industries
+  macro_sectors:
+    Consumer Staples:
+      is_buffett_anchor: true
+      emergence_era: Pre-1900 Foundational
+      industries:
+        Food: Food Products
+        Soda: Candy & Soda
+        Beer: Beer & Liquor
+        Smoke: Tobacco Products
+        Hshld: Consumer Goods / Household
+    Technology & Software:
+      is_buffett_anchor: false
+      emergence_era: Post-1970 Digital Era
+      industries:
+        Softw: Computer Software
+        Chips: Electronic Equipment / Semiconductors
+        Hardw: Computers / Hardware
+        LabEq: Measuring and Control Equipment
+    Financials:
+      is_buffett_anchor: false
+      emergence_era: Pre-1900 Foundational
+      industries:
+        Banks: Banking
+        Insur: Insurance
+        Fin: Trading & Financial Services
+        RlEst: Real Estate
+    Industrials & Transport:
+      is_buffett_anchor: false
+      emergence_era: 19th Century Industrial
+      industries:
+        Trans: Transportation
+        Mach: Machinery
+        Aero: Aircraft / Aerospace
+        Autos: Automobiles and Trucks
+        Cnstr: Construction
+        BldMt: Construction Materials
+        Ships: Shipbuilding & Railroad Equipment
+        ElcEq: Electrical Equipment
+        FabPr: Fabricated Products
+        Boxes: Shipping Containers
+        Paper: Business Supplies / Paper
+        Rubbr: Rubber and Plastic Products
+        BusSv: Business Services
+    Energy & Materials:
+      is_buffett_anchor: false
+      emergence_era: 19th Century Industrial
+      industries:
+        Oil: Petroleum and Natural Gas
+        Coal: Coal
+        Mines: Non-Metallic and Industrial Metal Mining
+        Gold: Precious Metals
+        Steel: Steel Works Etc
+        Chems: Chemicals
+        Agric: Agriculture
+    Healthcare:
+      is_buffett_anchor: false
+      emergence_era: Mid-20th Century Modern
+      industries:
+        Drugs: Pharmaceutical Products
+        MedEq: Medical Equipment
+        Hlth: Healthcare Services
+    Utilities & Telecom:
+      is_buffett_anchor: false
+      emergence_era: Early-20th Century Infrastructure
+      industries:
+        Util: Utilities
+        Telcm: Communication / Telecom
+    Consumer Discretionary & Other:
+      is_buffett_anchor: false
+      emergence_era: 20th Century Consumer
+      industries:
+        Toys: Recreation / Toys
+        Fun: Entertainment
+        Books: Printing and Publishing
+        Clths: Apparel
+        Txtls: Textiles
+        Rtail: Retail
+        Whlsl: Wholesale
+        Meals: Restaurants, Hotels, Motels
+        PerSv: Personal Services
+        Guns: Defense
+        Other: Almost Nothing / Other

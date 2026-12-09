@@ -1,0 +1,95 @@
+table fact_capital_allocation
+	lineageTag: 8ec845b7-0a27-5a26-a6e3-7ffa063f120e
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 95c8c88d-1399-51c7-be67-8bb9fc64ed45
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_code
+		dataType: string
+		lineageTag: 7fc81928-6704-5043-9f0a-7965d300e14c
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector_id
+		dataType: string
+		lineageTag: 65a111b9-ffa5-5068-b65c-4bdb79737db6
+		summarizeBy: none
+		sourceColumn: sector_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_cap_usd_bn
+		dataType: double
+		lineageTag: c6fb6ece-0c83-5d9b-98a0-cc73c3db14fd
+		summarizeBy: sum
+		sourceColumn: market_cap_usd_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_pie_pct
+		dataType: double
+		lineageTag: 13241bdc-e986-5f89-a4aa-2b32b9968e53
+		summarizeBy: sum
+		sourceColumn: share_of_pie_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column m2_deflated_index
+		dataType: double
+		lineageTag: 7c817a1b-b28b-5736-81a5-3830b1a13982
+		summarizeBy: average
+		sourceColumn: m2_deflated_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_cpi_deflated_index
+		dataType: double
+		lineageTag: 529235ef-ec53-5f6e-a511-b8f89e38550a
+		summarizeBy: average
+		sourceColumn: real_cpi_deflated_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_carried_forward
+		dataType: boolean
+		lineageTag: 92946d01-bc05-528a-b6c6-4bc7f11b0808
+		summarizeBy: none
+		sourceColumn: is_carried_forward
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_type
+		dataType: string
+		lineageTag: 2936fd5a-0bf8-548b-8d58-2b2453499578
+		summarizeBy: none
+		sourceColumn: source_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_capital_allocation = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "fact_capital_allocation.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "fact_capital_allocation.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", Int64.Type}, {"region_code", type text}, {"sector_id", type text}, {"market_cap_usd_bn", type number}, {"share_of_pie_pct", type number}, {"m2_deflated_index", type number}, {"real_cpi_deflated_index", type number}, {"is_carried_forward", type logical}, {"source_type", type text}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table

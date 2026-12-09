@@ -1,0 +1,20 @@
+table 'Currency Toggle'
+	lineageTag: acfbf9e5-4258-5b60-96dd-f4957f778dea
+
+	column 'Currency Mode'
+		dataType: string
+		lineageTag: d5c736db-105f-5cab-b312-a684a4f93edb
+		summarizeBy: none
+		sourceColumn: Currency Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Currency Toggle' = m
+		mode: import
+		source =
+			let
+				CurrencyModes = #table(type table [#"Currency Mode" = text], {{"USD"}, {"Local"}})
+			in
+				CurrencyModes
+
+	annotation PBI_ResultType = Table

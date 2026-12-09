@@ -1,0 +1,93 @@
+table dim_date
+	lineageTag: 9ad3a7ee-4a40-5312-84aa-58efe4eeb92c
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 153ff7ba-d789-5972-a156-bb73e1ff7b89
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 0b680dc2-5e1c-5613-a5eb-572cf3370277
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cb23704-8172-5df9-9c3e-76608f7eae67
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column decade
+		dataType: int64
+		formatString: 0
+		lineageTag: 683a2e68-9aca-5fc1-a669-9d32f8aa2b6a
+		summarizeBy: none
+		sourceColumn: decade
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: ddee11c6-4ae9-542c-9f5c-55fae20fe159
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: bbc70e16-3dd3-516d-a9fe-957c926562af
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime_name
+		dataType: string
+		lineageTag: 5267f567-fc5b-5fb4-87de-c331d6c4665b
+		summarizeBy: none
+		sourceColumn: regime_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime_type
+		dataType: string
+		lineageTag: ca854363-cd03-570d-bfbd-c15162718703
+		summarizeBy: none
+		sourceColumn: regime_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+				RawBaseUrl = Text.Trim(DataSourceBaseUrl),
+				CleanBaseUrl = Text.TrimEnd(RawBaseUrl, {"/", "\"}),
+				IsHttpUrl = Text.StartsWith(Text.Lower(CleanBaseUrl), "http://") or Text.StartsWith(Text.Lower(CleanBaseUrl), "https://"),
+				RawBinary =
+					if IsHttpUrl then
+						Web.Contents(CleanBaseUrl, [RelativePath = "dim_date.csv"])
+					else
+						File.Contents(CleanBaseUrl & "\" & "dim_date.csv"),
+				ParsedCsv = Csv.Document(RawBinary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				PromotedHeaders = Table.PromoteHeaders(ParsedCsv, [PromoteAllScalars = true]),
+				TypedTable = Table.TransformColumnTypes(PromotedHeaders, {{"date_key", Int64.Type}, {"date", type date}, {"year", Int64.Type}, {"decade", Int64.Type}, {"quarter", type text}, {"month", Int64.Type}, {"regime_name", type text}, {"regime_type", type text}})
+			in
+				TypedTable
+
+	annotation PBI_ResultType = Table
