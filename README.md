@@ -1,9 +1,37 @@
 # Global Liquidity & Historical Capital Allocation Observatory
 
+[![Live Power BI Dashboard](https://img.shields.io/badge/Power%20BI-Live%20Interactive%20Dashboard-F2C811?logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiNDUxODY5YWMtOTZiMy00ZTJkLWIyMzItZTYyNzE5NWJjNjJmIiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9)
+
+> **Explore the Live Interactive Report:** [Open Global Liquidity & Historical Capital Allocation Observatory in Power BI](https://app.powerbi.com/view?r=eyJrIjoiNDUxODY5YWMtOTZiMy00ZTJkLWIyMzItZTYyNzE5NWJjNjJmIiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9)
+
 An end-to-end **Python + DuckDB + Power BI** analytical backend tracking:
 1. **Global Liquidity History** across monetary tiers (`M0_CB`, `M1`, `M2`, `M3 / Broad Money`) and 6 core economies (**US, Euro Area, Japan, China, UK, India**) in both local currency and FX-normalized USD.
 2. **200+ Years of Capital Allocation** uniting a curated **1800–1925** multi-century economic history benchmark with **1926–Present** monthly Kenneth French 49-Industry US market capitalizations and **1975–Present** World Bank regional equity market caps.
 3. **Liquidity-Skew / Cantillon Analytics** quantifying where newly printed money flows during macro regimes (e.g., 2008 GFC / QE, 2020–2021 COVID stimulus, 2022–2023 QT) versus the enduring low-volatility stability of the **Buffett Anchor (`Consumer Staples`)**.
+
+---
+
+## Dashboard Preview
+
+### 1. Global Liquidity Observatory
+Tracks multi-tier global money supply (`M0/CB`, `M1`, `M2`, `M3`) across 6 economies (`$105.5T` global broad liquidity), YoY monetary impulse, and M2/M0 & M3/M1 money multiplier dynamics.
+
+![Page 1: Global Liquidity Observatory](docs/screenshots/page1_global_liquidity.png)
+
+### 2. 200-Year Capital Rotation & The Buffett Anchor
+Maps 1800–Present equity Share of the Pie with **Consumer Staples** anchored along the emerald bottom baseline alongside M2-deflated capital growth indices (Base 100, 1959–Present).
+
+![Page 2: 200-Year Capital Rotation & The Buffett Anchor](docs/screenshots/page2_capital_rotation.jpg)
+
+### 3. Liquidity Shocks & Cantillon Attribution
+Quantifies sector share gained/lost (`delta_share_bps`), 36-month rolling liquidity betas vs. sector market-cap growth, and full regime attribution details during liquidity shocks such as COVID-19 (2020–2021).
+
+![Page 3: Liquidity Shocks & Cantillon Attribution](docs/screenshots/page3_cantillon_attribution.png)
+
+### 4. Regional Deep-Dive: Global Liquidity vs. Equity Capital
+Compares each economy's `% of Global Broad Money (M3)` side-by-side with its `% of Global Equity Market Cap` (`$105.2T` M3 vs. `$111.3T` equity across all 6 economies) and the resulting equity-vs-liquidity share gap in basis points.
+
+![Page 4: Regional Deep-Dive](docs/screenshots/page4_regional_deepdive.png)
 
 ---
 
@@ -40,7 +68,8 @@ An end-to-end **Python + DuckDB + Power BI** analytical backend tracking:
 │   └── refresh_data.yml           # Monthly FRED/WB/Ken French refresh & validation action
 ├── docs/
 │   ├── ARCHITECTURE.md
-│   └── entra_deployment.md        # Entra ID publishing, Fabric Git sync & zero-gateway refresh
+│   ├── entra_deployment.md        # Entra ID publishing, Fabric Git sync & zero-gateway refresh
+│   └── screenshots/               # Power BI 4-page dashboard preview images
 ├── main.py                        # CLI orchestrator (--refresh, --export, --validate)
 ├── requirements.txt
 ├── .env.example
